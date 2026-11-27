@@ -1,23 +1,6 @@
 /* Shared site chrome: header nav + footer + subscribe widget + toast helper.
    Include after supabase-client.js. Call renderChrome('home'|'play'|'blog') at top of <body>. */
 
-/* Original shield badge, not the Hull City AFC crest, a standalone mark
-   in the club's colours. Swap this <svg> out for a real crest file if/when
-   you want to use official artwork instead. */
-const BADGE_SVG = `
-<svg class="badge-svg" viewBox="0 0 64 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <clipPath id="shieldClip"><path d="M32 2 L59 11 L59 39 C59 58 47 69 32 74 C17 69 5 58 5 39 L5 11 Z"/></clipPath>
-  </defs>
-  <path d="M32 2 L59 11 L59 39 C59 58 47 69 32 74 C17 69 5 58 5 39 L5 11 Z" fill="#f5a300"/>
-  <g clip-path="url(#shieldClip)">
-    <rect x="-10" y="44" width="90" height="8" fill="#14110d" transform="rotate(-18 32 40)"/>
-    <rect x="-10" y="60" width="90" height="8" fill="#14110d" transform="rotate(-18 32 40)"/>
-  </g>
-  <text x="32" y="30" text-anchor="middle" font-family="Anton, sans-serif" font-size="24" fill="#14110d">T</text>
-  <path d="M32 2 L59 11 L59 39 C59 58 47 69 32 74 C17 69 5 58 5 39 L5 11 Z" fill="none" stroke="#14110d" stroke-width="2"/>
-</svg>`;
-
 /* Makes the site installable to a phone's home screen. Runs once,
    on every page, via chrome.js. No need to edit each page's <head>
    individually. Uses the same origin as everything else, so a
@@ -34,7 +17,7 @@ const BADGE_SVG = `
   if(!document.querySelector('meta[name="theme-color"]')){
     const themeColor = document.createElement('meta');
     themeColor.name = 'theme-color';
-    themeColor.content = '#f5a300';
+    themeColor.content = '#f7a41d';
     document.head.appendChild(themeColor);
   }
   // iOS Safari ignores the manifest for "Add to Home Screen" and needs
@@ -56,16 +39,38 @@ const BADGE_SVG = `
   }
 })();
 
+/* Date + countdown to the next puzzles (UK midnight), shown in the strip
+   above the nav on every page. Pure display, nothing depends on it. */
+function startTicker(){
+  const dateEl = document.getElementById('tk-date'), cdEl = document.getElementById('tk-count');
+  if(!dateEl || !cdEl) return;
+  const dFmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/London', weekday:'short', day:'numeric', month:'short' });
+  const tFmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/London', hour:'numeric', minute:'numeric', second:'numeric', hourCycle:'h23' });
+  const pad = n => String(n).padStart(2,'0');
+  function tick(){
+    const now = new Date();
+    const p = tFmt.formatToParts(now), g = t => Number(p.find(x => x.type === t).value);
+    const left = 86400 - (g('hour')*3600 + g('minute')*60 + g('second'));
+    dateEl.textContent = dFmt.format(now);
+    const txt = pad(Math.floor(left/3600)) + ':' + pad(Math.floor((left%3600)/60)) + ':' + pad(left%60);
+    cdEl.textContent = txt;
+    document.querySelectorAll('[data-countdown]').forEach(el => { el.textContent = txt; });
+  }
+  tick();
+  clearInterval(startTicker._t);
+  startTicker._t = setInterval(tick, 1000);
+}
+
 function renderChrome(current){
   const header = document.getElementById('site-header');
   if(header){
     header.innerHTML = `
-      <div class="stripe-bar"></div>
+      <div class="tk"><div class="tk-in"><span id="tk-date">&nbsp;</span><span>Next puzzles in <b id="tk-count">--:--:--</b></span></div></div>
       <div class="wrap">
         <div class="brandrow">
-          <a class="brand" href="index.html">
-            ${BADGE_SVG}
-            <span class="logo">TIGERDLE</span>
+          <a class="brand" href="index.html" aria-label="Tigerdle home">
+            <span class="mark" aria-hidden="true"></span>
+            <span class="logo">Tiger<em>dle</em></span>
           </a>
           <div class="nav-group">
             <nav class="site-nav">
@@ -75,10 +80,11 @@ function renderChrome(current){
               <a href="predictor.html" class="auth-nav-link${current==='predictor'?' current':''}" id="nav-predictor-link">Predictor</a>
               <a href="leagues.html" class="auth-nav-link${current==='leagues'?' current':''}" id="nav-leagues-link">Leagues</a>
             </nav>
-            <a href="account.html" class="account-btn ${current==='account'?'current':''}" id="header-account-btn">👤 Sign In</a>
+            <a href="account.html" class="account-btn ${current==='account'?'current':''}" id="header-account-btn">Sign In</a>
           </div>
         </div>
       </div>`;
+    startTicker();
     updateAccountButtonAuthState();
   }
   const footer = document.getElementById('site-footer');
@@ -91,26 +97,33 @@ function renderChrome(current){
       socialLinks.push(`<a class="social-icon" href="${REDDIT_URL}" target="_blank" rel="noopener" aria-label="Join us on Reddit" title="Join us on Reddit">r/</a>`);
     }
     footer.innerHTML = `
+      <div class="stripe-bar"></div>
       <div class="wrap">
         <div class="subscribe-box" id="subscribe-box">
           <h3>Get new puzzles &amp; posts by email</h3>
           <p>One email when there's something new: a blog post, a fresh goal-guess puzzle, nothing else.</p>
           <div class="subscribe-row">
-            <input type="email" id="sub-email" placeholder="you@email.com" autocomplete="email">
+            <input type="email" id="sub-email" placeholder="you@email.com" autocomplete="email" aria-label="Email address">
             <button id="sub-btn">Subscribe</button>
           </div>
           <div class="subscribe-msg" id="sub-msg"></div>
         </div>
         ${socialLinks.length ? `<div class="social-row">${socialLinks.join('')}</div>` : ''}
         <footer class="sitefoot">
-          Tigerdle · built for the amber &amp; black · not affiliated with Hull City AFC
-          <br>
-          <a href="about.html" class="footer-link">About &amp; FAQ</a> ·
-          <a href="privacy.html" class="footer-link">Privacy</a> ·
-          <a href="terms.html" class="footer-link">Terms</a>
-          ${typeof TIP_JAR_URL !== 'undefined' && TIP_JAR_URL && !TIP_JAR_URL.includes('YOUR-USERNAME')
-            ? `<br><a class="tipjar-link" href="${TIP_JAR_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a>`
-            : ''}
+          <div class="foot-grid">
+            <div class="foot-brand">
+              <div class="logo">Tiger<em>dle</em></div>
+              <p>A fan-made puzzle site, built for the amber &amp; black. Not affiliated with Hull City AFC.</p>
+            </div>
+            <div class="foot-links">
+              <a href="about.html" class="footer-link">About &amp; FAQ</a>
+              <a href="privacy.html" class="footer-link">Privacy</a>
+              <a href="terms.html" class="footer-link">Terms</a>
+              ${typeof TIP_JAR_URL !== 'undefined' && TIP_JAR_URL && !TIP_JAR_URL.includes('YOUR-USERNAME')
+                ? `<a class="tipjar-link" href="${TIP_JAR_URL}" target="_blank" rel="noopener">Buy me a coffee</a>`
+                : ''}
+            </div>
+          </div>
         </footer>
       </div>`;
     document.getElementById('sub-btn').addEventListener('click', subscribeSubmit);
@@ -141,7 +154,7 @@ async function updateAccountButtonAuthState(){
   }
   function markSignedIn(user){
     const label = user.email ? user.email.split('@')[0] : 'Account';
-    btn.textContent = `👤 ${label}`;
+    btn.textContent = label;
     btn.title = `Signed in as ${user.email}`;
     btn.classList.add('signed-in');
   }
@@ -155,7 +168,7 @@ async function updateAccountButtonAuthState(){
   // someone signed in on, but not reliably showing after navigating on to
   // a page with more of its own async work competing at load time.
   function markSignedOut(){
-    btn.textContent = '👤 Sign In';
+    btn.textContent = 'Sign In';
     btn.title = '';
     btn.classList.remove('signed-in');
     document.querySelectorAll('.auth-nav-link').forEach(link=>{
@@ -184,12 +197,12 @@ async function updateAccountButtonAuthState(){
 function showAchievementToast(icon, name, tier){
   const el = getOrCreateAchievementToastEl();
   const tierLabel = tier.charAt(0).toUpperCase() + tier.slice(1);
-  el.querySelector('#achievement-toast-content').innerHTML = `<span style="font-size:26px;">${icon}</span><span style="font-family:'Inter',sans-serif;"><span style="font-family:var(--mono); font-size:9.5px; color:var(--amber-soft); text-transform:uppercase; letter-spacing:.05em; display:block;">Achievement unlocked: ${tierLabel}</span><span style="color:var(--paper); font-size:14px; font-weight:600;">${name}</span></span>`;
+  el.querySelector('#achievement-toast-content').innerHTML = `<span style="font-size:28px;">${icon}</span><span style="font-family:'Barlow',sans-serif;"><span style="font-family:var(--mono); font-size:9.5px; color:var(--amber-soft); text-transform:uppercase; letter-spacing:.05em; display:block;">Achievement unlocked: ${tierLabel}</span><span style="color:var(--paper); font-size:14px; font-weight:600;">${name}</span></span>`;
   animateAchievementToast(el);
 }
 function showAchievementSummaryToast(count){
   const el = getOrCreateAchievementToastEl();
-  el.querySelector('#achievement-toast-content').innerHTML = `<span style="font-size:26px;">🎉</span><span style="font-family:'Inter',sans-serif;"><span style="font-family:var(--mono); font-size:9.5px; color:var(--amber-soft); text-transform:uppercase; letter-spacing:.05em; display:block;">${count} achievements unlocked</span><span style="color:var(--paper); font-size:14px; font-weight:600;">See them all on your Achievements page</span></span>`;
+  el.querySelector('#achievement-toast-content').innerHTML = `<span style="font-size:28px;">🎉</span><span style="font-family:'Barlow',sans-serif;"><span style="font-family:var(--mono); font-size:9.5px; color:var(--amber-soft); text-transform:uppercase; letter-spacing:.05em; display:block;">${count} achievements unlocked</span><span style="color:var(--paper); font-size:14px; font-weight:600;">See them all on your Achievements page</span></span>`;
   animateAchievementToast(el);
 }
 function getOrCreateAchievementToastEl(){
@@ -200,7 +213,7 @@ function getOrCreateAchievementToastEl(){
     el.style.cssText = 'position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(120%); z-index:200; background:var(--ink-2); border:1px solid var(--amber); border-radius:12px; padding:12px 34px 12px 20px; display:flex; align-items:center; gap:12px; box-shadow:0 8px 28px rgba(0,0,0,0.5); transition:transform .35s ease; max-width:90vw; cursor:pointer;';
     el.innerHTML = `
       <div id="achievement-toast-content" style="display:flex; align-items:center; gap:12px;"></div>
-      <span id="achievement-toast-close" style="position:absolute; top:6px; right:9px; font-family:var(--mono); font-size:14px; color:var(--paper-dim); line-height:1; cursor:pointer; padding:2px;">&times;</span>
+      <span id="achievement-toast-close" style="position:absolute; top:6px; right:9px; font-family:var(--mono); font-size:16px; color:var(--paper-dim); line-height:1; cursor:pointer; padding:2px;">&times;</span>
     `;
     // Clicking anywhere on the toast dismisses it early, not just the
     // close button specifically. The whole thing is an obvious target.
@@ -288,52 +301,25 @@ function toast(message){
 }
 
 
-/* ---------- In-game navigation: the homepage tiles, in miniature ----------
-   One list drives the tile row shown at the top of every game, so adding a
-   game means adding a line here (and its tile on the homepage). Guess the
-   Tiger and Mystery Tiger sit behind "More games", same as on the homepage.
-   A page opts in with <div id="game-nav"></div> and renderGameNav('<key>'). */
+/* ---------- In-game navigation: the teamsheet, in miniature ----------
+   One list drives the numbered strip shown at the top of every game (same
+   shirt numbers as the homepage teamsheet), so adding a game means adding a
+   line here and a row on the homepage. Guess the Tiger and Mystery Tiger sit
+   on "the bench". A page opts in with <div id="game-nav"></div> and
+   renderGameNav('<key>'). Styles live in assets/style.css (.gn-*). */
 const GAME_NAV = [
-  { key:'m1',          name:'Tigerdle',           icon:'🔤', href:'game.html?mode=m1', group:'main', tick:true },
-  { key:'rc',          name:'Roll Call',          icon:'📋', href:'rollcall.html',     group:'main', tick:true },
-  { key:'m4',          name:'Guess the Opponent', icon:'⚽', href:'game.html?mode=m4', group:'main', tick:true },
-  { key:'squadspin',   name:'Squad Spin',         icon:'🎰', href:'squadspin.html',    group:'main' },
-  { key:'higherlower', name:'Higher or Lower',    icon:'📊', href:'higherlower.html',  group:'main' },
-  { key:'m2',          name:'Guess the Tiger',    icon:'🐯', href:'game.html?mode=m2', group:'more', tick:true },
-  { key:'m3',          name:'Mystery Tiger',      icon:'🔍', href:'game.html?mode=m3', group:'more', tick:true },
+  { key:'rc',          num:'1',  name:'Roll Call',          href:'rollcall.html',     group:'main', tick:true },
+  { key:'m1',          num:'2',  name:'Tigerdle',           href:'game.html?mode=m1', group:'main', tick:true },
+  { key:'squadspin',   num:'3',  name:'Squad Spin',         href:'squadspin.html',    group:'main' },
+  { key:'higherlower', num:'4',  name:'Higher or Lower',    href:'higherlower.html',  group:'main' },
+  { key:'m4',          num:'5',  name:'Guess the Opponent', href:'game.html?mode=m4', group:'main', tick:true },
+  { key:'m2',          num:'12', name:'Guess the Tiger',    href:'game.html?mode=m2', group:'more', tick:true },
+  { key:'m3',          num:'14', name:'Mystery Tiger',      href:'game.html?mode=m3', group:'more', tick:true },
 ];
 
 function renderGameNav(currentKey){
   const host = document.getElementById('game-nav');
   if(!host) return;
-
-  if(!document.getElementById('game-nav-css')){
-    const css = document.createElement('style');
-    css.id = 'game-nav-css';
-    css.textContent = `
-      .gn{ max-width:480px; margin:0 auto 6px; }
-      .gn-grid, .gn-panel{ display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; }
-      .gn-tile{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:4px;
-        min-height:64px; padding:9px 3px 7px; text-align:center; text-decoration:none; color:var(--paper);
-        background:var(--ink-2); border:1px solid var(--line); border-radius:10px; font:inherit; cursor:pointer;
-        -webkit-appearance:none; appearance:none; transition:border-color .15s ease, background .15s ease; }
-      .gn-tile:hover{ border-color:var(--amber-deep); background:var(--ink-3); }
-      .gn-tile.current{ border-color:var(--amber); background:rgba(245,163,0,.10); }
-      .gn-tile:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
-      .gn-icon{ display:flex; align-items:center; height:20px; font-size:18px; line-height:1; }
-      .gn-name{ font-family:var(--display); font-size:10.5px; line-height:1.1; letter-spacing:.01em; color:var(--paper); }
-      .gn-tile.current .gn-name{ color:var(--amber); }
-      .gn-tick{ position:absolute; top:3px; right:3px; min-width:14px; height:14px; padding:0 3px; border-radius:7px;
-        background:var(--amber); color:var(--ink); font-size:9px; font-weight:800; line-height:14px; text-align:center; }
-      .gn-more{ border-style:dashed; }
-      .gn-more.open{ border-color:var(--amber-deep); background:var(--ink-3); }
-      .gn-plus{ width:18px; height:18px; color:var(--amber); }
-      .gn-panel{ margin-top:6px; padding:6px; border:1px dashed var(--line); border-radius:12px; }
-      .gn-panel[hidden]{ display:none; }
-      @media (min-width:520px){ .gn-name{ font-size:11.5px; } }
-    `;
-    document.head.appendChild(css);
-  }
 
   const doneToday = key => {
     try{
@@ -343,16 +329,16 @@ function renderGameNav(currentKey){
   };
   const main = GAME_NAV.filter(g => g.group === 'main');
   const more = GAME_NAV.filter(g => g.group === 'more');
-  const tile = g => `<a class="gn-tile${g.key === currentKey ? ' current' : ''}" href="${g.href}" data-key="${g.key}"${g.key === currentKey ? ' aria-current="page"' : ''}>
-      <span class="gn-icon" aria-hidden="true">${g.icon}</span><span class="gn-name">${g.name}</span>${g.tick && doneToday(g.key) ? '<span class="gn-tick" title="Done today">✓</span>' : ''}</a>`;
+  const tile = g => `<a class="gn-tile${g.key === currentKey ? ' current' : ''}" href="${g.href}" data-key="${g.key}"${g.key === currentKey ? ' aria-current="page"' : ''} aria-label="${g.name}">
+      <span class="gn-num" aria-hidden="true">${g.num}</span><span class="gn-name">${g.name}</span>${g.tick && doneToday(g.key) ? '<span class="gn-tick" title="Done today">✓</span>' : ''}</a>`;
 
   const left = more.filter(g => !doneToday(g.key)).length;
   const inMore = more.some(g => g.key === currentKey);
   host.innerHTML = `<nav class="gn" aria-label="Games">
     <div class="gn-grid">${main.map(tile).join('')}
-      <button class="gn-tile gn-more${inMore ? ' open' : ''}" type="button" aria-expanded="${inMore}" aria-controls="gn-panel">
-        <span class="gn-icon" aria-hidden="true"><svg class="gn-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg></span>
-        <span class="gn-name">More games</span><span class="gn-tick" title="${left ? left + ' left today' : 'All done today'}">${left || '✓'}</span>
+      <button class="gn-tile gn-more${inMore ? ' open' : ''}" type="button" aria-expanded="${inMore}" aria-controls="gn-panel" aria-label="The bench: ${more.length} more games">
+        <span class="gn-num" aria-hidden="true">+${more.length}</span>
+        <span class="gn-name">The bench</span>${left ? `<span class="gn-tick" title="${left} left today">${left}</span>` : '<span class="gn-tick" title="All done today">✓</span>'}
       </button>
     </div>
     <div class="gn-panel" id="gn-panel"${inMore ? '' : ' hidden'}>${more.map(tile).join('')}</div>

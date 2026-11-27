@@ -12,43 +12,43 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .hl-intro{ text-align:center; font-size:13px; color:var(--paper-dim); max-width:480px; margin:0 auto 20px; }
   .hl-mode-select{ max-width:480px; margin:0 auto 24px; text-align:center; }
   .hl-mode-btn{ flex:1; max-width:200px; background:var(--ink-2); border:2px solid var(--line); color:var(--paper-dim); font-family:var(--display); font-size:15px; padding:12px 6px; border-radius:10px; cursor:pointer; }
   .hl-mode-btn.active{ border-color:var(--amber); color:var(--amber); }
-  .hl-mode-description{ font-family:var(--mono); font-size:12px; color:var(--paper-dim); margin:12px 0; }
-  .hl-err-box{ text-align:center; font-family:var(--mono); font-size:13px; color:var(--paper-dim); max-width:480px; margin:30px auto; padding:20px; background:var(--ink-2); border:1px solid var(--line); border-radius:10px; }
+  .hl-mode-description{ font-family:var(--mono); font-size:14px; color:var(--paper-dim); margin:12px 0; }
+  .hl-err-box{ text-align:center; font-family:var(--mono); font-size:15px; color:var(--paper-dim); max-width:480px; margin:30px auto; padding:20px; background:var(--ink-2); border:1px solid var(--line); border-radius:10px; }
   .hl-streak-bar{ background:var(--ink-2); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:18px; text-align:center; max-width:480px; margin-left:auto; margin-right:auto; }
-  .hl-streak-label{ font-family:var(--mono); font-size:11px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em; }
+  .hl-streak-label{ font-family:var(--mono); font-size:13px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em; }
   .hl-streak-num{ font-family:var(--display); font-size:44px; color:var(--amber); }
   .hl-cards{ max-width:480px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
   .hl-card{ background:var(--ink-2); border:2px solid var(--line); border-radius:14px; padding:24px 18px; text-align:center; }
   .hl-card.current{ border-color:var(--amber-deep,#c67f00); }
   .hl-card-name{ font-family:var(--display); font-size:22px; color:var(--paper); margin-bottom:6px; }
-  .hl-card-sub{ font-family:var(--mono); font-size:11px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px; }
+  .hl-card-sub{ font-family:var(--mono); font-size:13px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px; }
   .hl-card-value{ font-family:var(--display); font-size:36px; color:var(--amber); }
   .hl-card-value.hidden-value{ color:var(--paper-dim); font-size:28px; }
-  .hl-vs{ text-align:center; font-family:var(--mono); font-size:11px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.1em; }
+  .hl-vs{ text-align:center; font-family:var(--mono); font-size:13px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.1em; }
   .hl-guess-row{ display:flex; gap:10px; margin-top:4px; }
   .hl-guess-btn{ flex:1; background:var(--amber); color:var(--ink); font-family:var(--display); font-size:16px; padding:16px; border:none; border-radius:10px; cursor:pointer; }
   .hl-guess-btn:disabled{ background:var(--line); color:var(--paper-dim); cursor:not-allowed; }
-  .hl-result-banner{ text-align:center; padding:10px; font-family:var(--mono); font-size:13px; border-radius:8px; display:none; }
+  .hl-result-banner{ text-align:center; padding:10px; font-family:var(--mono); font-size:15px; border-radius:8px; display:none; }
   .hl-result-banner.correct{ background:rgba(95,143,82,.15); border:1px solid var(--good,#5f8f52); color:var(--good,#5f8f52); }
   .hl-result-banner.wrong{ background:rgba(198,82,82,.15); border:1px solid var(--bad,#c65252); color:var(--bad,#c65252); }
   .hl-final{ display:none; max-width:480px; margin:0 auto; text-align:center; }
   .hl-final-num{ font-family:var(--display); font-size:64px; color:var(--amber); margin:10px 0; }
   .hl-signin-cta{ margin:16px 0; }
-  .hl-lb-title{ font-family:var(--mono); font-size:11px; color:var(--amber); text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px; text-align:center; }
-  .hl-lb-row{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:13px; padding:8px 0; border-bottom:1px solid var(--line); color:var(--paper-dim); }
+  .hl-lb-title{ font-family:var(--mono); font-size:13px; color:var(--amber); text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px; text-align:center; }
+  .hl-lb-row{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:15px; padding:8px 0; border-bottom:1px solid var(--line); color:var(--paper-dim); }
   .hl-lb-row.you{ color:var(--amber); font-weight:bold; }
   .hl-lb-tabs{ display:flex; gap:6px; justify-content:center; margin-bottom:14px; }
-  .hl-lb-tab{ font-family:var(--mono); font-size:11px; color:var(--paper-dim); background:var(--ink); border:1px solid var(--line); border-radius:20px; padding:6px 12px; cursor:pointer; }
+  .hl-lb-tab{ font-family:var(--mono); font-size:13px; color:var(--paper-dim); background:var(--ink); border:1px solid var(--line); border-radius:20px; padding:6px 12px; cursor:pointer; }
   .hl-lb-tab.active{ color:var(--amber); border-color:var(--amber-deep,#c67f00); background:rgba(245,163,0,.1); }
-  .hl-restart-btn{ display:none; margin-top:10px; background:none; border:1px solid var(--line); color:var(--paper-dim); font-family:var(--mono); font-size:11px; padding:5px 12px; border-radius:14px; cursor:pointer; }
-  .hl-lb-toggle{ background:none; border:none; color:var(--paper-dim); font-family:var(--mono); font-size:11px; text-decoration:underline; cursor:pointer; padding:2px; margin-top:8px; }
+  .hl-restart-btn{ display:none; margin-top:10px; background:none; border:1px solid var(--line); color:var(--paper-dim); font-family:var(--mono); font-size:13px; padding:5px 12px; border-radius:14px; cursor:pointer; }
+  .hl-lb-toggle{ background:none; border:none; color:var(--paper-dim); font-family:var(--mono); font-size:13px; text-decoration:underline; cursor:pointer; padding:2px; margin-top:8px; }
 </style>
 </head>
 <body>
@@ -56,7 +56,7 @@
 
 <main class="wrap" style="padding-top:20px; padding-bottom:60px;">
   <div id="game-nav"></div>
-  <div class="eyebrow" style="text-align:center; font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--amber); text-transform:uppercase;">Hull City AFC &middot; Higher or Lower</div>
+  <div class="eyebrow" style="text-align:center; font-family:var(--mono); font-size:13px; letter-spacing:.1em; color:var(--amber); text-transform:uppercase;">Hull City AFC &middot; Higher or Lower</div>
   <h1 style="font-family:var(--display); font-weight:400; font-size:32px; color:var(--paper); text-align:center; margin:4px 0 2px;">HIGHER OR LOWER</h1>
   <div class="hl-intro" id="hl-intro">Guess whether the next player has more or fewer career appearances than the one shown. Get it right, the streak builds. One attempt a day, unlimited if you're signed in.</div>
 
@@ -82,7 +82,7 @@
       <div class="hl-streak-num" id="hl-already-streak">0</div>
     </div>
     <div class="hl-signin-cta" id="hl-already-signin-cta" style="display:none;">
-      <div style="font-family:var(--mono); font-size:13px; color:var(--paper-dim); margin-bottom:10px;">Signed-in fans get unlimited attempts every day</div>
+      <div style="font-family:var(--mono); font-size:15px; color:var(--paper-dim); margin-bottom:10px;">Signed-in fans get unlimited attempts every day</div>
       <a href="account.html" class="hl-guess-btn" style="display:inline-block; text-decoration:none; padding:12px 28px; width:auto;">Sign in for unlimited attempts</a>
     </div>
     <div id="hl-already-leaderboard"></div>
@@ -122,11 +122,11 @@
   </div>
 
   <div class="hl-final" id="hl-final">
-    <div style="font-family:var(--mono); font-size:12px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em;">Final streak</div>
+    <div style="font-family:var(--mono); font-size:14px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em;">Final streak</div>
     <div class="hl-final-num" id="hl-final-streak">0</div>
-    <div style="font-family:var(--mono); font-size:12px; color:var(--paper-dim);">Same players, different order every attempt</div>
+    <div style="font-family:var(--mono); font-size:14px; color:var(--paper-dim);">Same players, different order every attempt</div>
     <div class="hl-signin-cta" id="hl-signin-cta" style="display:none;">
-      <div id="hl-signin-cta-text" style="font-family:var(--mono); font-size:13px; color:var(--paper-dim); margin-bottom:10px;">That's your one free attempt for today. Sign in for unlimited attempts.</div>
+      <div id="hl-signin-cta-text" style="font-family:var(--mono); font-size:15px; color:var(--paper-dim); margin-bottom:10px;">That's your one free attempt for today. Sign in for unlimited attempts.</div>
       <a href="account.html" class="hl-guess-btn" style="display:inline-block; text-decoration:none; padding:12px 28px;">Sign in for unlimited attempts</a>
     </div>
     <button class="hl-guess-btn" id="hl-play-again-btn" style="display:none; max-width:280px; margin:16px auto 0;">Play again, try to beat this</button>
@@ -462,10 +462,10 @@ async function renderLeaderboard(targetId){
 async function loadLeaderboardCombo(el, mode, stat){
   const content = el.querySelector('.hl-lb-content');
   const title = `${mode === 'modern' ? 'Modern' : 'All-time'} best streaks, ${STAT_LABELS[stat]}`;
-  content.innerHTML = `<div class="hl-lb-title">${title}</div><div style="text-align:center; font-family:var(--mono); font-size:12px; color:var(--paper-dim); padding:10px 0;">Loading…</div>`;
+  content.innerHTML = `<div class="hl-lb-title">${title}</div><div style="text-align:center; font-family:var(--mono); font-size:14px; color:var(--paper-dim); padding:10px 0;">Loading…</div>`;
   const { data, error } = await sb.from('higher_lower_leaderboard').select('*').eq('mode', mode).eq('stat_type', stat).order('streak', {ascending:false}).limit(10);
   if(error || !data || !data.length){
-    content.innerHTML = `<div class="hl-lb-title">${title}</div><div style="text-align:center; font-family:var(--mono); font-size:12px; color:var(--paper-dim); padding:10px 0;">Nobody yet, be the first.</div>`;
+    content.innerHTML = `<div class="hl-lb-title">${title}</div><div style="text-align:center; font-family:var(--mono); font-size:14px; color:var(--paper-dim); padding:10px 0;">Nobody yet, be the first.</div>`;
     return;
   }
   content.innerHTML = `<div class="hl-lb-title">${title}</div>` + data.map((row, i)=>{

@@ -23,7 +23,7 @@
   "name": "Tigerdle",
   "url": "https://tigerdle.com/",
   "logo": "https://tigerdle.com/apple-touch-icon.png",
-  "description": "Tigerdle is a free, fan-made daily puzzle site for Hull City AFC supporters. Four Hull City guessing games plus a match predictor and leagues. Not affiliated with Hull City AFC.",
+  "description": "Tigerdle is a free, fan-made daily puzzle site for Hull City AFC supporters. Seven Hull City daily games plus a match predictor and leagues. Not affiliated with Hull City AFC.",
   "contactPoint": {
     "@type": "ContactPoint",
     "email": "hello@tigerdle.com",
@@ -41,17 +41,17 @@
     {
       "@type": "Question",
       "name": "What is Tigerdle?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Tigerdle is a free daily puzzle site for Hull City AFC fans. It includes four separate daily guessing games, plus a season-long match predictor and leagues to compete with friends." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Tigerdle is a free daily puzzle site for Hull City AFC fans. It includes seven daily games, plus a season-long match predictor and leagues to compete with friends." }
     },
     {
       "@type": "Question",
       "name": "How do you play the daily games?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Each day brings a new puzzle in Tigerdle, the Hull City Wordle: guess a 5-letter Hull City surname in six tries, with tiles showing how close each guess was. Three more daily games sit alongside it: squad legends, a mystery player revealed through clues, and a matchday goal photo revealed by guessing the opponent." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Each day brings a new puzzle in Tigerdle, the Hull City Wordle: guess a 5-letter Hull City surname in six tries, with tiles showing how close each guess was. Six more daily games sit alongside it: Roll Call, Squad Spin, Higher or Lower, a squad-and-legends puzzle, a mystery player revealed through clues, and a matchday goal photo revealed by guessing the opponent." }
     },
     {
       "@type": "Question",
       "name": "When does a new puzzle come out?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A new Tigerdle puzzle is released every day. All five daily puzzles refresh together, so there's a fresh challenge in each one, every single day." }
+      "acceptedAnswer": { "@type": "Answer", "text": "A new Tigerdle puzzle is released every day. The daily puzzles all refresh together at midnight UK time, so there's a fresh challenge in each one, every single day." }
     },
     {
       "@type": "Question",
@@ -78,128 +78,136 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
-  .flipboard-wrap{ margin-top:22px; }
-  .flipboard-label{ font-family:'IBM Plex Mono', monospace; font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--v2-dim); margin-bottom:8px; }
-  .flipboard{ display:inline-flex; gap:4px; }
-  .flip-digit{
-    position:relative; width:32px; height:44px; background:#0a0704; border-radius:4px; overflow:hidden;
-    box-shadow:inset 0 0 0 1px rgba(245,163,0,0.18), 0 3px 10px rgba(0,0,0,.4);
-  }
-  .flip-digit .face{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    font-family:'IBM Plex Mono', monospace; font-weight:700; font-size:22px; color:var(--v2-amber);
-    background:linear-gradient(180deg, #191410 0%, #0a0704 100%); transform-style:preserve-3d; backface-visibility:hidden;
-  }
-  .flip-digit .face::after{ content:''; position:absolute; left:0; right:0; top:50%; height:1px; background:rgba(0,0,0,.6); }
+  main.hm{ max-width:none; padding:0; margin:0; }
+  .hm-in{ max-width:1200px; margin:0 auto; padding:0 24px; }
+  .btn-solid,.btn-ghost{ display:inline-block; font-family:var(--display); font-weight:800; font-size:24px; text-transform:uppercase; letter-spacing:.04em; text-decoration:none; padding:16px 30px; transition:transform .15s ease, box-shadow .15s ease; }
+  .btn-solid{ background:var(--amber); color:var(--ink); }
+  .btn-ghost{ border:2px solid var(--paper); color:var(--paper); padding:14px 26px; }
+  .btn-solid:hover,.btn-ghost:hover{ transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--paper); }
+
+  /* hero */
+  .hm-hero{ background:var(--ink); }
+  .hm-hero-grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:0; padding:0; max-width:1440px; }
+  .hm-copy{ padding:72px 48px 64px 24px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+  @media (min-width:1440px){ .hm-copy{ padding-left:64px; } }
+  .hm-h1{ font-family:var(--display); font-weight:800; text-transform:uppercase; font-size:clamp(68px,11vw,136px); line-height:.86; margin:18px 0 0; letter-spacing:-.005em; }
+  .stripe-word{ background:repeating-linear-gradient(100deg, var(--amber) 0 .12em, var(--amber-deep) .12em .17em); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hm-lede{ font-size:20px; line-height:1.5; color:var(--paper-dim); max-width:520px; margin:26px 0 0; }
+  .hm-cta{ margin-top:34px; display:flex; gap:14px; flex-wrap:wrap; }
+  .hm-pelt{ position:relative; background:var(--amber); min-height:520px; overflow:hidden; }
+  .hm-pelt svg.pelt{ position:absolute; inset:0; width:100%; height:100%; }
+  .pelt-card{ position:absolute; left:32px; right:32px; bottom:32px; background:var(--ink); padding:24px 26px; box-shadow:8px 8px 0 var(--paper); }
+  .pelt-label{ font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.16em; text-transform:uppercase; color:var(--amber); }
+  .flipboard{ display:inline-flex; gap:4px; margin-top:10px; min-height:48px; }
+  .flip-digit{ position:relative; width:34px; height:48px; background:#050505; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(247,164,29,.22); }
+  .flip-digit .face{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:800; font-size:34px; color:var(--amber); background:linear-gradient(180deg,#171719 0%,#050505 100%); backface-visibility:hidden; }
+  .flip-digit .face::after{ content:''; position:absolute; left:0; right:0; top:50%; height:1px; background:rgba(0,0,0,.7); }
   .flip-digit .face.flipping{ animation:v2DigitFlip .32s cubic-bezier(.4,0,.6,1); }
   @keyframes v2DigitFlip{ 0%{ transform:rotateX(0deg); } 50%{ transform:rotateX(-90deg); } 51%{ transform:rotateX(90deg); } 100%{ transform:rotateX(0deg); } }
+  .today-row{ display:flex; justify-content:space-between; align-items:baseline; margin-top:18px; font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:.12em; text-transform:uppercase; color:var(--paper-dim); }
+  .today-row b{ color:var(--paper); font-weight:700; }
+  .today-bar{ display:flex; gap:5px; margin-top:8px; }
+  .today-bar i{ flex:1; height:9px; background:var(--absent-2); }
+  .today-bar i.on{ background:var(--amber); }
 
-  .tigerdle-v2 .play-cta-btn{
-    display:inline-flex; align-items:center; gap:8px; background:var(--v2-amber); color:var(--v2-ink); font-family:'Anton', sans-serif;
-    font-weight:400; font-size:15px; padding:12px 26px; border-radius:999px; text-decoration:none; margin-top:20px;
-    box-shadow:0 8px 22px rgba(245,163,0,0.28); transition:transform .25s cubic-bezier(.2,.9,.3,1.3), box-shadow .25s ease;
-  }
-  .tigerdle-v2 .play-cta-btn:hover{ transform:translateY(-3px) scale(1.02); box-shadow:0 13px 30px rgba(245,163,0,0.4); }
-  .tigerdle-v2 .play-cta-sub{ font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--v2-dim); margin-top:8px; }
+  /* teamsheet */
+  .ts{ background:var(--paper); color:var(--ink); padding:72px 0 28px; }
+  .ts-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; padding-bottom:26px; }
+  .ts-eyebrow{ font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:.18em; text-transform:uppercase; color:#8a5a00; }
+  .ts-h2{ font-family:var(--display); font-weight:800; text-transform:uppercase; font-size:clamp(56px,9vw,104px); line-height:.88; margin:6px 0 0; }
+  .ts-reset{ font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:.14em; text-transform:uppercase; text-align:right; }
+  .ts-reset b{ display:block; font-family:var(--display); font-weight:800; font-size:44px; letter-spacing:.02em; line-height:1; font-variant-numeric:tabular-nums; }
+  .ts-rows{ border-bottom:3px solid var(--ink); }
+  .ts-row{ display:grid; grid-template-columns:132px minmax(0,1fr) 190px 48px; align-items:center; gap:24px; padding:24px 24px; border-top:3px solid var(--ink); color:var(--ink); text-decoration:none; transition:background .18s ease; }
+  .ts-row:hover, .ts-row:focus-visible{ background:var(--amber); outline:none; }
+  .ts-num{ font-family:var(--display); font-weight:800; font-size:96px; line-height:.85; }
+  .ts-name{ display:block; font-family:var(--display); font-weight:800; font-size:clamp(34px,4.4vw,52px); text-transform:uppercase; line-height:1; }
+  .ts-desc{ display:block; font-size:17px; color:#3b372f; margin-top:5px; }
+  .ts-status{ font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:.14em; text-transform:uppercase; }
+  .chip{ display:inline-block; padding:5px 12px; }
+  .chip-new{ background:var(--ink); color:var(--amber); }
+  .chip-done{ background:var(--ink); color:var(--paper); }
+  .chip-play{ border:2px solid var(--ink); padding:3px 10px; }
+  .ts-arr{ width:40px; height:40px; justify-self:end; transition:transform .18s ease; }
+  .ts-row:hover .ts-arr{ transform:translateX(8px); }
+  .ts-bench{ padding:48px 0 14px; }
+  .ts-bench .ts-h2{ font-size:clamp(40px,6vw,60px); }
+  .ts-row.bench{ padding:18px 24px; }
+  .ts-row.bench .ts-num{ font-size:64px; color:#8a8576; }
+  .ts-row.bench .ts-name{ font-size:clamp(28px,3.4vw,38px); }
+  .ts-row.bench .ts-desc{ font-size:16px; }
+  .ts-row.bench .ts-arr{ width:32px; height:32px; }
 
-  /* Same fallback-only reasoning as the shared stylesheet's hero
-     entrance: only replay this stagger in browsers without native
-     page transitions, so it doesn't stutter on top of the real one. */
-  @supports not (view-transition-name: none) {
-    .flipboard-wrap{ opacity:0; animation:v2RiseIn .55s .42s ease forwards; }
-    .tigerdle-v2 .play-cta-btn{ opacity:0; animation:v2RiseIn .55s .54s ease forwards; }
-    .tigerdle-v2 .play-cta-sub{ opacity:0; animation:v2RiseIn .55s .62s ease forwards; }
-  }
+  /* team news */
+  .hm-news{ padding:56px 0 0; }
+  .team-news-btn{ display:flex; align-items:center; gap:18px; padding:22px 24px; background:var(--ink-2); border:2px solid var(--line); text-decoration:none; color:var(--paper); transition:border-color .2s ease, transform .2s ease; }
+  .team-news-btn:hover{ border-color:var(--amber); transform:translateY(-2px); }
+  .team-news-text{ flex:1; min-width:0; }
+  .team-news-title{ display:block; font-family:var(--display); font-weight:800; font-size:30px; text-transform:uppercase; line-height:1; }
+  .team-news-detail{ display:block; font-family:var(--mono); font-weight:600; font-size:16px; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); margin-top:5px; }
+  .team-news-arrow{ font-size:28px; color:var(--amber); }
+  .hm-eyebrow{ font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); }
+  .hm-h2{ font-family:var(--display); font-weight:800; text-transform:uppercase; line-height:.88; margin:8px 0 0; font-size:clamp(52px,8vw,104px); }
 
-  .tigerdle-v2 .cardgrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:11px; }
-  .tigerdle-v2 .game-card{
-    position:relative; background:#191410; border:none; border-radius:14px; padding:18px 15px; text-decoration:none; color:var(--v2-cream);
-    overflow:hidden; transition:transform .3s cubic-bezier(.2,.8,.3,1.15), background .3s ease;
-    display:block; aspect-ratio:auto; text-align:left; gap:0;
-  }
-  .tigerdle-v2 .game-card::before{
-    content:''; position:absolute; inset:0; opacity:0; transition:opacity .3s ease;
-    background:radial-gradient(circle at 30% 20%, rgba(245,163,0,0.15), transparent 65%);
-  }
-  .tigerdle-v2 .game-card:hover{ transform:translateY(-3px); background:#211a13; }
-  .tigerdle-v2 .game-card:hover::before{ opacity:1; }
-  .tigerdle-v2 .game-card.completed{ box-shadow:inset 0 0 0 1.5px var(--v2-amber-deep); background:#211a13; }
-  .tigerdle-v2 .game-card .icon{ font-size:22px; margin-bottom:8px; display:block; line-height:1; }
-  .tigerdle-v2 .game-card .ct{ font-family:'Anton', sans-serif; font-weight:400; font-size:15px; letter-spacing:.01em; }
-  .tigerdle-v2 .game-card .cd{ font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--v2-dim); margin-top:3px; }
-  .tigerdle-v2 .game-card .check-badge{
-    position:absolute; top:10px; right:10px; width:20px; height:20px; border-radius:50%;
-    background:var(--v2-amber); color:var(--v2-ink); font-size:11px; font-weight:800;
-    display:flex; align-items:center; justify-content:center; line-height:1; box-shadow:0 2px 6px rgba(0,0,0,.4);
-  }
+  /* predictor */
+  .hm-pred{ padding:88px 0; }
+  .hm-pred-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:56px; align-items:center; }
+  .hm-pred p.lead{ font-size:19px; line-height:1.55; color:var(--paper-dim); max-width:520px; margin:22px 0 0; }
+  .hm-pred .btn-solid{ margin-top:30px; border:none; cursor:pointer; }
+  .pred-note{ font-family:var(--mono); font-weight:600; font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:#8a8576; margin-top:16px; }
+  .pitch-card{ background:var(--paper); color:var(--ink); padding:26px 26px 22px; box-shadow:10px 10px 0 var(--amber); max-width:460px; margin:0 auto; width:100%; }
+  .pitch-card svg{ width:100%; display:block; background:#e4dcc9; }
+  .pitch-cap{ display:flex; justify-content:space-between; font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.12em; text-transform:uppercase; margin-top:14px; }
+  .pitch-cap span:last-child{ color:#8a5a00; }
 
-  .tigerdle-v2 .team-news-btn{
-    display:flex; align-items:center; gap:14px; padding:16px 18px; background:#191410; border:1px solid transparent;
-    border-radius:14px; text-decoration:none; transition:all .25s cubic-bezier(.2,.8,.3,1.15); color:var(--v2-cream);
-  }
-  .tigerdle-v2 .team-news-btn:hover{ border-color:rgba(245,163,0,0.3); transform:translateY(-2px); }
-  .tigerdle-v2 .team-news-icon{ font-size:22px; flex-shrink:0; }
-  .tigerdle-v2 .team-news-text{ flex:1; min-width:0; }
-  .tigerdle-v2 .team-news-title{ display:block; font-family:'Anton', sans-serif; font-weight:400; font-size:15px; color:var(--v2-cream); }
-  .tigerdle-v2 .team-news-detail{ display:block; font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--v2-dim); margin-top:2px; }
-  .tigerdle-v2 .team-news-arrow{ font-size:18px; color:var(--v2-amber); flex-shrink:0; transition:transform .25s ease; }
-  .tigerdle-v2 .team-news-btn:hover .team-news-arrow{ transform:translateX(3px); }
+  /* about + faq */
+  .hm-about{ border-top:3px solid var(--line); padding:64px 0 24px; }
+  .hm-about p.body{ font-size:17px; color:var(--paper-dim); line-height:1.7; max-width:760px; margin:18px 0 0; }
+  .faq-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 48px; margin-top:36px; }
+  .faq-item h3{ font-family:var(--display); font-weight:800; font-size:26px; text-transform:uppercase; line-height:1.05; color:var(--paper); margin:0 0 8px; }
+  .faq-item p{ font-size:16px; color:var(--paper-dim); margin:0; line-height:1.6; }
+  .faq-more{ display:inline-block; font-family:var(--mono); font-weight:700; font-size:16px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); margin-top:34px; }
+  .contact-line{ font-size:15px; color:#8a8576; margin-top:14px; }
+  .contact-line a{ color:var(--amber); }
 
-  .tigerdle-v2 .predictor-showcase{
-    background:linear-gradient(160deg, #1c150e, #191410); border:1px solid rgba(245,163,0,0.2); border-radius:16px;
-    padding:22px 18px; text-align:center; margin-top:2px;
-  }
-  .tigerdle-v2 .predictor-showcase h2{ font-family:'Anton', sans-serif; font-weight:400; font-size:20px; color:var(--v2-amber); margin:6px 0 8px; }
-  .tigerdle-v2 .predictor-showcase p.lead{ font-size:13px; color:var(--v2-dim); max-width:360px; margin:0 auto 14px; line-height:1.55; }
-  .tigerdle-v2 .predict-now-btn{
-    display:inline-flex; align-items:center; gap:8px; background:transparent; color:var(--v2-amber); border:1.5px solid var(--v2-amber);
-    font-family:'Anton', sans-serif; font-weight:400; font-size:14px; padding:10px 22px; border-radius:999px; cursor:pointer;
-    transition:all .25s cubic-bezier(.2,.9,.3,1.3);
-  }
-  .tigerdle-v2 .predict-now-btn:hover{ background:var(--v2-amber); color:var(--v2-ink); transform:translateY(-2px); }
-
-  .tigerdle-v2 p{ font-family:'Manrope', sans-serif; }
-
-  .tigerdle-v2 .faq-item h3{ font-family:'Manrope', sans-serif; font-weight:700; font-size:14px; color:var(--v2-cream); margin:0 0 4px; }
-  .tigerdle-v2 .faq-item p{ font-size:12.5px; color:var(--v2-dim); margin:0; line-height:1.6; }
-  .tigerdle-v2 .faq-more{ display:block; text-align:center; font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--v2-amber); text-decoration:underline; text-underline-offset:3px; margin-top:16px; }
-  .tigerdle-v2 .contact-line{ text-align:center; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--v2-dim); margin-top:16px; }
-  .tigerdle-v2 .contact-line a{ color:var(--v2-amber); }
-
-  .signup-modal-overlay{
-    display:none; position:fixed; inset:0; background:rgba(13,15,20,0.82); z-index:100;
-    align-items:flex-end; justify-content:center; backdrop-filter:blur(2px);
-  }
+  /* sign-up modal */
+  .signup-modal-overlay{ display:none; position:fixed; inset:0; background:rgba(5,5,5,.82); z-index:100; align-items:flex-end; justify-content:center; backdrop-filter:blur(2px); }
   .signup-modal-overlay.open{ display:flex; }
   @media(min-width:640px){ .signup-modal-overlay{ align-items:center; } }
-  .signup-modal{
-    background:#191410; border:1px solid rgba(245,163,0,0.2); border-radius:16px 16px 0 0; padding:26px;
-    width:100%; max-width:400px; text-align:center; font-family:'Manrope', sans-serif;
-  }
-  @media(min-width:640px){ .signup-modal{ border-radius:16px; } }
-  .signup-modal .icon{ font-size:36px; margin-bottom:6px; }
-  .signup-modal h3{ font-family:'Anton', sans-serif; font-weight:400; color:#F5A300; font-size:22px; margin:0 0 6px; }
-  .signup-modal p{ font-size:13px; color:#a89a84; margin:0 0 18px; line-height:1.6; }
-  .signup-modal input{
-    width:100%; background:#120E0B; border:1px solid #332a1f; color:#F2EDE3; font-size:15px;
-    padding:13px 16px; border-radius:10px; outline:none; text-align:center; transition:border-color .15s ease; font-family:'Manrope', sans-serif;
-  }
-  .signup-modal input:focus{ border-color:#F5A300; }
-  .signup-modal-close{ position:absolute; top:10px; right:14px; font-family:'IBM Plex Mono', monospace; font-size:16px; color:#a89a84; cursor:pointer; }
+  .signup-modal{ background:var(--ink-2); border:2px solid var(--amber); padding:28px; width:100%; max-width:420px; text-align:center; }
+  .signup-modal h3{ font-family:var(--display); font-weight:800; text-transform:uppercase; color:var(--amber); font-size:34px; margin:0 0 8px; line-height:1; }
+  .signup-modal p{ font-size:16px; color:var(--paper-dim); margin:0 0 18px; line-height:1.55; }
+  .signup-modal input{ width:100%; background:var(--ink); border:2px solid var(--line); color:var(--paper); font-size:17px; padding:13px 16px; outline:none; text-align:center; font-family:var(--body); }
+  .signup-modal input:focus{ border-color:var(--amber); }
+  .signup-modal .icon{ font-size:0; }
+  .signup-modal-close{ position:absolute; top:6px; right:12px; font-size:30px; color:var(--paper-dim); cursor:pointer; line-height:1; }
   .signup-modal-inner{ position:relative; }
 
-  @media (max-width:420px){
-    .flip-digit{ width:27px; height:38px; }
-    .flip-digit .face{ font-size:18px; }
-    .tigerdle-v2 .cardgrid{ gap:9px; }
-    .tigerdle-v2 .game-card{ padding:15px 12px; }
+  @supports not (view-transition-name: none) { .hm-copy > *{ opacity:0; animation:v2RiseIn .6s ease forwards; } .hm-copy > *:nth-child(2){ animation-delay:.12s; } .hm-copy > *:nth-child(3){ animation-delay:.22s; } .hm-copy > *:nth-child(4){ animation-delay:.32s; } }
+
+  @media (max-width:900px){
+    .hm-hero-grid{ grid-template-columns:1fr; }
+    .hm-copy{ padding:44px 20px 40px; }
+    .hm-pelt{ min-height:400px; }
+    .pelt-card{ left:20px; right:20px; bottom:20px; padding:18px; }
+    .ts{ padding-top:48px; }
+    .ts-row{ grid-template-columns:64px minmax(0,1fr) 30px; gap:14px; padding:18px 20px; }
+    .ts-num{ font-size:60px; }
+    .ts-status{ grid-column:2; grid-row:2; font-size:14px; }
+    .ts-arr{ grid-column:3; grid-row:1 / span 2; width:28px; height:28px; }
+    .ts-row.bench .ts-num{ font-size:44px; }
+    .ts-desc{ font-size:15px; }
+    .hm-pred{ padding:56px 0; }
+    .hm-pred-grid{ grid-template-columns:1fr; gap:36px; }
+    .faq-list{ grid-template-columns:1fr; }
+    .btn-solid,.btn-ghost{ font-size:21px; padding:14px 22px; }
+    .btn-ghost{ padding:12px 18px; }
   }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7L95ER8N3S"></script>
 <script>
@@ -217,125 +225,137 @@
     <br>Tigerdle is a free, fan-made Hull City AFC puzzle and predictor site, not affiliated with the club. Contact: hello@tigerdle.com
   </nav>
 </noscript>
-<main class="wrap tigerdle-v2">
-  <div class="stripe-hero">
-    <div class="kicker">Hull City AFC · Fan-made · Unofficial</div>
-    <h1 class="title">TIGERDLE</h1>
-    <p class="tagline">The Hull City Wordle, plus six more Hull City games. Match memories and the odd rant, for Tigers who bleed amber &amp; black.</p>
-    <div class="flipboard-wrap">
-      <div class="flipboard-label">Puzzles solved since launch</div>
-      <div class="flipboard" id="flipboard"></div>
+<main class="hm">
+  <section class="hm-hero">
+    <div class="hm-in hm-hero-grid">
+      <div class="hm-copy">
+        <div class="kicker">Hull City AFC · Fan-made · Unofficial</div>
+        <h1 class="hm-h1">Seven games.<br>One <span class="stripe-word">Tigers</span><br>habit.</h1>
+        <p class="hm-lede">The Hull City Wordle, plus six more quick daily games. Match memories and the odd rant, for Tigers who bleed amber &amp; black. Free, no account needed.</p>
+        <div class="hm-cta"><a href="rollcall.html" class="btn-solid">Start with Roll Call &rarr;</a><a href="#teamsheet" class="btn-ghost">See the teamsheet</a></div>
+      </div>
+      <div class="hm-pelt">
+        <svg class="pelt" viewBox="0 0 560 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#0b0b0c"><path d="M560 40 C470 60 400 50 330 90 C400 80 470 95 560 85 Z"/><path d="M560 150 C450 170 360 150 270 215 C370 195 470 205 560 200 Z"/><path d="M560 270 C440 280 330 270 250 340 C350 322 460 335 560 330 Z"/><path d="M560 400 C470 410 380 400 300 460 C390 450 480 455 560 455 Z"/><path d="M560 520 C480 535 420 530 360 575 C430 570 500 575 560 570 Z"/><path d="M0 90 C80 100 150 80 230 130 C150 125 80 140 0 140 Z"/><path d="M0 230 C90 240 160 225 235 285 C150 280 80 290 0 290 Z"/><path d="M0 380 C80 385 150 375 215 430 C140 425 70 435 0 435 Z"/><path d="M0 520 C70 525 130 515 190 565 C120 560 60 570 0 570 Z"/></g></svg>
+        <div class="pelt-card">
+          <div class="pelt-label">Puzzles solved since launch</div>
+          <div class="flipboard" id="flipboard" aria-live="polite"></div>
+          <div class="today-row"><span>Your day</span><span><b id="today-count">0</b> of 5 daily puzzles done</span></div>
+          <div class="today-bar" id="today-bar"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
     </div>
-    <a href="game.html" class="play-cta-btn">&#9654; Play Today's Puzzle</a>
-    <div class="play-cta-sub">New puzzle every day, completely free</div>
-  </div>
+  </section>
+  <div class="stripe-bar"></div>
 
-  <div class="section-head"><h2>Today's puzzles</h2></div>
-  <div class="cardgrid">
-    <a class="card game-card" href="game.html?mode=m1" id="card-m1">
-      <div class="icon">🔤</div>
-      <div class="ct">Tigerdle</div>
-      <div class="cd">5-letter surname</div>
+  <section class="ts" id="teamsheet">
+    <div class="hm-in">
+      <div class="ts-head">
+        <div><div class="ts-eyebrow">Today's teamsheet</div><h2 class="ts-h2">Starting five</h2></div>
+        <div class="ts-reset">Resets in<b data-countdown>--:--:--</b></div>
+      </div>
+    </div>
+    <div class="hm-in"><div class="ts-rows">
+    <a class="ts-row" href="rollcall.html" id="card-rc" data-new-until="2026-10-26">
+      <span class="ts-num">1</span>
+      <span class="ts-main"><span class="ts-name">Roll Call</span><span class="ts-desc">Ten tiles. One clue. Name every Tiger that fits.</span></span>
+      <span class="ts-status" data-status></span>
+      <svg class="ts-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <a class="card game-card" href="rollcall.html" id="card-rc" data-new-until="2026-10-26">
-      <div class="icon">📋</div>
-      <div class="ct">Roll Call</div>
-      <div class="cd">Fill ten tiles</div>
+    <a class="ts-row" href="game.html?mode=m1" id="card-m1">
+      <span class="ts-num">2</span>
+      <span class="ts-main"><span class="ts-name">Tigerdle</span><span class="ts-desc">The Hull City Wordle. Five letters, six guesses.</span></span>
+      <span class="ts-status" data-status></span>
+      <svg class="ts-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <a class="card game-card" href="game.html?mode=m4" id="card-m4">
-      <div class="icon">⚽</div>
-      <div class="ct">Guess the Opponent</div>
-      <div class="cd">Reveal the goal</div>
+    <a class="ts-row" href="squadspin.html" id="card-squadspin" data-new-until="2026-10-26">
+      <span class="ts-num">3</span>
+      <span class="ts-main"><span class="ts-name">Squad Spin</span><span class="ts-desc">Spin the wheel and build your XI. Easy through Hardcore.</span></span>
+      <span class="ts-status" data-status></span>
+      <svg class="ts-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <a class="card game-card" href="squadspin.html" id="card-squadspin" data-new-until="2026-10-26">
-      <div class="icon">🎰</div>
-      <div class="ct">Squad Spin</div>
-      <div class="cd">Spin your XI</div>
+    <a class="ts-row" href="higherlower.html" id="card-higherlower" data-new-until="2026-10-26">
+      <span class="ts-num">4</span>
+      <span class="ts-main"><span class="ts-name">Higher or Lower</span><span class="ts-desc">Goals or appearances. Build the longest streak you can.</span></span>
+      <span class="ts-status" data-status></span>
+      <svg class="ts-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <a class="card game-card" href="higherlower.html" id="card-higherlower" data-new-until="2026-10-26">
-      <div class="icon">📊</div>
-      <div class="ct">Higher or Lower</div>
-      <div class="cd">Build your streak</div>
+    <a class="ts-row" href="game.html?mode=m4" id="card-m4">
+      <span class="ts-num">5</span>
+      <span class="ts-main"><span class="ts-name">Guess the Opponent</span><span class="ts-desc">A goal revealed bit by bit. Who were we playing?</span></span>
+      <span class="ts-status" data-status></span>
+      <svg class="ts-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <button class="card game-card more-card" id="card-more" type="button" aria-expanded="false" aria-controls="more-panel">
-      <svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>
-      <div class="ct">More games</div>
-      <div class="cd">2 puzzles inside</div>
-    </button>
-  </div>
+    </div></div>
 
-  <div class="more-panel" id="more-panel" role="region" aria-label="More puzzles" hidden>
-    <p class="more-label">More daily puzzles</p>
-    <div class="cardgrid">
-      <a class="card game-card" href="game.html?mode=m2" id="card-m2">
-        <div class="icon">🐯</div>
-        <div class="ct">Guess the Tiger</div>
-        <div class="cd">Squad &amp; legends</div>
+    <div class="hm-in ts-bench"><div class="ts-eyebrow">Squad depth</div><h2 class="ts-h2">On the bench</h2></div>
+    <div class="hm-in"><div class="ts-rows">
+    <a class="ts-row bench" href="game.html?mode=m2" id="card-m2">
+      <span class="ts-num">12</span>
+      <span class="ts-main"><span class="ts-name">Guess the Tiger</span><span class="ts-desc">Squads and legends from across the club's history.</span></span>
+      <span class="ts-status" data-status></span>
+      <svg class="ts-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="ts-row bench" href="game.html?mode=m3" id="card-m3">
+      <span class="ts-num">14</span>
+      <span class="ts-main"><span class="ts-name">Mystery Tiger</span><span class="ts-desc">Clues drip in. Name the player before they run out.</span></span>
+      <span class="ts-status" data-status></span>
+      <svg class="ts-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    </div></div>
+  </section>
+
+  <section class="hm-news" id="team-news-wrap" style="display:none;">
+    <div class="hm-in">
+      <div class="hm-eyebrow" id="team-news-heading" style="margin-bottom:14px;">Team news</div>
+      <a href="team.html" class="team-news-btn" id="team-teaser">
+        <span class="team-news-text">
+          <span class="team-news-title">See the latest lineup &amp; ratings</span>
+          <span class="team-news-detail" id="team-teaser-detail"></span>
+        </span>
+        <span class="team-news-arrow" aria-hidden="true">&rarr;</span>
       </a>
-      <a class="card game-card" href="game.html?mode=m3" id="card-m3">
-        <div class="icon">🔍</div>
-        <div class="ct">Mystery Tiger</div>
-        <div class="cd">Clue by clue</div>
-      </a>
     </div>
-  </div>
+  </section>
 
-  <div class="section-head" id="team-news-heading" style="display:none;"><h2>Team News</h2></div>
-  <a href="team.html" class="team-news-btn" id="team-teaser" style="display:none;">
-    <span class="team-news-icon">📋</span>
-    <span class="team-news-text">
-      <span class="team-news-title">See the latest lineup &amp; ratings</span>
-      <span class="team-news-detail" id="team-teaser-detail"></span>
-    </span>
-    <span class="team-news-arrow">→</span>
-  </a>
+  <section class="hm-pred">
+    <div class="hm-in hm-pred-grid">
+      <div>
+        <div class="hm-eyebrow">Matchday predictor</div>
+        <h2 class="hm-h2">Call it before kick-off.</h2>
+        <p class="lead">Pick the starting XI, call the scoreline and predict who scores, every single match. Points are calculated automatically, with leagues to run alongside friends.</p>
+        <button class="btn-solid" id="predict-now-btn" type="button">Start predicting &rarr;</button>
+        <div class="pred-note">Just your email. No password. Takes 10 seconds.</div>
+      </div>
+      <div class="pitch-card" aria-hidden="true">
+        <svg viewBox="0 0 300 380">
+          <g fill="none" stroke="#0b0b0c" stroke-width="2.5"><rect x="12" y="12" width="276" height="356"/><path d="M12 190h276"/><circle cx="150" cy="190" r="38"/><rect x="80" y="12" width="140" height="58"/><rect x="80" y="310" width="140" height="58"/></g>
+          <g fill="#f7a41d" stroke="#0b0b0c" stroke-width="2.5"><circle cx="150" cy="340" r="11"/><circle cx="45" cy="276" r="11"/><circle cx="115" cy="276" r="11"/><circle cx="185" cy="276" r="11"/><circle cx="255" cy="276" r="11"/><circle cx="45" cy="190" r="11"/><circle cx="115" cy="190" r="11"/><circle cx="185" cy="190" r="11"/><circle cx="255" cy="190" r="11"/><circle cx="100" cy="100" r="11"/><circle cx="200" cy="100" r="11"/></g>
+        </svg>
+        <div class="pitch-cap"><span>Your XI &middot; your score &middot; your scorers</span><span>Locks at kick-off</span></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="section-head"><h2>Predictor</h2></div>
-  <div class="predictor-showcase">
-    <div style="font-size:26px;">🔮</div>
-    <h2>Predict Hull's Season</h2>
-    <p class="lead">Pick the starting XI, call the scoreline, and predict who scores, every single match. Points calculated automatically, with leagues to run alongside friends.</p>
-    <button class="predict-now-btn" id="predict-now-btn">🔮 Start Predicting</button>
-    <div style="font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--v2-dim); margin-top:10px;">Just your email. No password. Takes 10 seconds.</div>
-  </div>
+  <section class="hm-about">
+    <div class="hm-in">
+      <div class="hm-eyebrow">The small print, but friendly</div>
+      <h2 class="hm-h2" style="font-size:clamp(44px,6vw,76px);">What is Tigerdle?</h2>
+      <p class="body">Tigerdle is a free, fan-made puzzle site for Hull City AFC supporters. Every day brings seven games: a Wordle-style surname guesser, a ten-tile clue game, a squad-building spinner, a higher-or-lower streak, a goal reveal where you guess the opponent, and two more on the bench. None of it needs an account or costs anything.</p>
+      <p class="body">Signed-in supporters can go further with the Predictor, picking Hull's starting XI, calling the scoreline, and predicting who scores. Points are scored automatically after every match, and there are private or public leagues to compete with friends. Tigerdle isn't affiliated with Hull City AFC; it's built independently by a fan, for fans.</p>
 
-  <div class="section-head"><h2>What is Tigerdle?</h2></div>
-  <p style="font-size:13.5px; color:var(--v2-dim); line-height:1.7; margin-top:8px;">
-    Tigerdle is a free, fan-made puzzle site for Hull City AFC supporters. Every day brings four separate games: a Wordle-style surname guesser, a squad-and-legends matching game, a clue-by-clue mystery player, and a goal reveal where you guess the opponent. None of it needs an account or costs anything.
-  </p>
-  <p style="font-size:13.5px; color:var(--v2-dim); line-height:1.7; margin-top:10px;">
-    Signed-in supporters can go further with the Predictor, picking Hull's starting XI, calling the scoreline, and predicting who scores. Points are scored automatically after every match, and there are private or public leagues to compete with friends. Tigerdle isn't affiliated with Hull City AFC; it's built independently by a fan, for fans.
-  </p>
-
-  <div class="section-head"><h2>Frequently asked questions</h2></div>
-  <div style="margin-top:8px;">
-    <div class="faq-item">
-      <h3>What is Tigerdle?</h3>
-      <p>Tigerdle is a free daily puzzle site for Hull City AFC fans. It includes four separate daily guessing games, plus a season-long match predictor and leagues to compete with friends.</p>
+      <h2 class="hm-h2" style="font-size:clamp(44px,6vw,76px); margin-top:56px;">Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item"><h3>What is Tigerdle?</h3><p>Tigerdle is a free daily puzzle site for Hull City AFC fans. It includes seven daily games, plus a season-long match predictor and leagues to compete with friends.</p></div>
+        <div class="faq-item"><h3>How do you play the daily games?</h3><p>Each day brings a new puzzle in Tigerdle, the Hull City Wordle: guess a 5-letter Hull City surname in six tries, with tiles showing how close each guess was. Six more daily games sit alongside it: Roll Call, Squad Spin, Higher or Lower, a squad-and-legends puzzle, a mystery player revealed through clues, and a matchday goal photo revealed by guessing the opponent.</p></div>
+        <div class="faq-item"><h3>When does a new puzzle come out?</h3><p>The daily puzzles all refresh together at midnight UK time, so there's a fresh challenge in each one, every single day.</p></div>
+        <div class="faq-item"><h3>Are the answers only Hull City players?</h3><p>Yes, every Tigerdle answer is a genuine Hull City AFC player, past or present. The games draw from the club's full history, not just the current squad.</p></div>
+        <div class="faq-item"><h3>Is Tigerdle free?</h3><p>Yes, Tigerdle is completely free with no ads and nothing to buy. The daily games need no account at all, and the predictor and leagues only need a free email sign-in.</p></div>
+        <div class="faq-item"><h3>Is Tigerdle official or affiliated with Hull City AFC?</h3><p>No, Tigerdle is an independent, unofficial fan project built by a single Hull City supporter. It has no connection to Hull City AFC, its staff, or its official channels.</p></div>
+      </div>
+      <a href="about.html" class="faq-more">More questions? See the full FAQ &amp; About page &rarr;</a>
+      <p class="contact-line">Bug to report, or something to suggest? Email <a href="mailto:hello@tigerdle.com">hello@tigerdle.com</a></p>
     </div>
-    <div class="faq-item">
-      <h3>How do you play the daily games?</h3>
-      <p>Each day brings a new puzzle in Tigerdle, the Hull City Wordle: guess a 5-letter Hull City surname in six tries, with tiles showing how close each guess was. Three more daily games sit alongside it: squad legends, a mystery player revealed through clues, and a matchday goal photo revealed by guessing the opponent.</p>
-    </div>
-    <div class="faq-item">
-      <h3>When does a new puzzle come out?</h3>
-      <p>A new Tigerdle puzzle is released every day. All five daily puzzles refresh together, so there's a fresh challenge in each one, every single day.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Are the answers only Hull City players?</h3>
-      <p>Yes, every Tigerdle answer is a genuine Hull City AFC player, past or present. The games draw from the club's full history, not just the current squad.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Is Tigerdle free?</h3>
-      <p>Yes, Tigerdle is completely free with no ads and nothing to buy. The daily games need no account at all, and the predictor and leagues only need a free email sign-in.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Is Tigerdle official or affiliated with Hull City AFC?</h3>
-      <p>No, Tigerdle is an independent, unofficial fan project built by a single Hull City supporter. It has no connection to Hull City AFC, its staff, or its official channels.</p>
-    </div>
-    <a href="about.html" class="faq-more">More questions? See the full FAQ &amp; About page &rarr;</a>
-    <p class="contact-line">Bug to report, or something to suggest? Email <a href="mailto:hello@tigerdle.com">hello@tigerdle.com</a></p>
-  </div>
+  </section>
 </main>
 
 <div class="signup-modal-overlay" id="signup-modal-overlay">
@@ -343,15 +363,13 @@
     <div class="signup-modal-inner">
       <span class="signup-modal-close" id="signup-modal-close">&times;</span>
       <div id="signup-form-state">
-        <div class="icon">🔮</div>
-        <h3>Start Predicting</h3>
+        <h3>Start predicting</h3>
         <p>Enter your email and we'll send a one-click sign-in link. No password, ever.</p>
         <input type="email" id="signup-email" placeholder="you@email.com" style="margin-bottom:12px;">
         <button class="primary-btn" id="signup-send-btn" style="width:100%;">Send sign-in link</button>
         <div class="subscribe-msg" id="signup-msg" style="text-align:center; margin-top:10px;"></div>
       </div>
       <div id="signup-sent-state" style="display:none;">
-        <div class="icon">✅</div>
         <h3>Check your email</h3>
         <p>We've sent a one-click link. Tap it to sign in, no password needed, then come straight back to start predicting.</p>
         <button class="ghost-btn" id="signup-close-2" style="width:100%;">Close</button>
@@ -417,57 +435,32 @@ document.getElementById('signup-send-btn').addEventListener('click', async ()=>{
 });
 </script>
 <script>
-// Highlight any of today's puzzles already completed, using the same
-// localStorage state game.html writes when a puzzle finishes.
-(function markCompletedPuzzles(){
-  ['m1','m2','m3','m4','rc'].forEach(mode=>{
-    try{
-      const raw = localStorage.getItem(`tigerdle_${mode}_${dateKey()}`);
-      if(!raw) return;
-      const state = JSON.parse(raw);
-      if(!state.done) return;
-      const card = document.getElementById(`card-${mode}`);
-      if(!card) return;
-      card.classList.add('completed');
-      const badge = document.createElement('div');
-      badge.className = 'check-badge';
-      badge.textContent = state.won ? '✓' : '×';
-      badge.title = state.won ? "Solved today" : "Completed today";
-      card.appendChild(badge);
-    }catch(e){ /* corrupted state, ignore */ }
-  });
-})();
-
-// "New" pills fade out on their own after the date on each tile, and never
-// sit on a puzzle already done today (its tick takes that corner).
-(function markNewGames(){
+// Teamsheet status: each row shows Done/Played if finished today (same
+// localStorage state the games write), a "New" tag for recently added games
+// (fades out by itself after the date on the row), otherwise "Play".
+(function teamsheetStatus(){
   const today = dateKey();
-  document.querySelectorAll('.game-card[data-new-until]').forEach(card=>{
-    if(today > card.dataset.newUntil || card.classList.contains('completed')) return;
-    const pill = document.createElement('span');
-    pill.className = 'new-pill'; pill.textContent = 'New';
-    card.appendChild(pill);
+  let done = 0;
+  const tracked = ['m1','m2','m3','m4','rc'];
+  document.querySelectorAll('.ts-row').forEach(row=>{
+    const mode = row.id.replace('card-','');
+    const slot = row.querySelector('[data-status]');
+    let state = null;
+    if(tracked.includes(mode)){
+      try{ state = JSON.parse(localStorage.getItem(`tigerdle_${mode}_${today}`) || 'null'); }catch(e){ state = null; }
+    }
+    if(state && state.done){
+      done++;
+      row.classList.add('completed');
+      slot.innerHTML = `<span class="chip chip-done">${state.won ? '&#10003; Solved' : 'Played'}</span>`;
+    } else if(row.dataset.newUntil && today <= row.dataset.newUntil){
+      slot.innerHTML = '<span class="chip chip-new">New</span>';
+    } else {
+      slot.innerHTML = '<span class="chip chip-play">Play</span>';
+    }
   });
-})();
-
-// More games: a count of the puzzles inside still to play today, and the
-// panel toggle. The two puzzles keep their ids, so ticks above still apply.
-(function moreGames(){
-  const more = document.getElementById('card-more'), panel = document.getElementById('more-panel');
-  if(!more || !panel) return;
-  const left = [...panel.querySelectorAll('.game-card')].filter(c=>!c.classList.contains('completed')).length;
-  const badge = document.createElement('div');
-  badge.className = 'check-badge';
-  badge.textContent = left > 0 ? String(left) : '✓';
-  badge.title = left > 0 ? `${left} puzzle${left === 1 ? '' : 's'} left today` : 'All done today';
-  more.appendChild(badge);
-  more.addEventListener('click', ()=>{
-    const open = panel.hidden;
-    panel.hidden = !open;
-    more.classList.toggle('open', open);
-    more.setAttribute('aria-expanded', String(open));
-    if(open){ panel.classList.remove('opening'); void panel.offsetWidth; panel.classList.add('opening'); }
-  });
+  document.getElementById('today-count').textContent = done;
+  document.querySelectorAll('#today-bar i').forEach((seg,i)=>{ if(i < done) seg.classList.add('on'); });
 })();
 </script>
 <script>
@@ -480,8 +473,7 @@ document.getElementById('signup-send-btn').addEventListener('click', async ()=>{
     const hasRatings = (m.lineup || []).some(p => p.rating != null);
     document.getElementById('team-teaser-detail').textContent =
       `Hull ${score}vs ${m.opponent} · ${new Date(m.match_date).toLocaleDateString(undefined,{day:'numeric',month:'short'})}${hasRatings ? '' : ' · ratings pending'}`;
-    document.getElementById('team-news-heading').style.display = 'flex';
-    document.getElementById('team-teaser').style.display = 'flex';
+    document.getElementById('team-news-wrap').style.display = 'block';
   }catch(e){ /* teaser just stays hidden if this fails, not critical */ }
 })();
 </script>

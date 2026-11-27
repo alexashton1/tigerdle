@@ -12,14 +12,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .md-header{ text-align:center; margin:20px 0 18px; }
   .md-header .vs{ font-family:var(--display); font-size:26px; color:var(--paper); margin:6px 0 2px; }
   .md-header .score{ font-family:var(--display); font-size:34px; color:var(--amber); }
-  .md-header .meta{ font-family:var(--mono); font-size:11px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em; }
+  .md-header .meta{ font-family:var(--mono); font-size:13px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em; }
   .md-picker{ display:flex; justify-content:center; margin-bottom:18px; }
   .md-picker select{
     background:var(--ink-2); border:1px solid var(--line); color:var(--paper); font-family:var(--mono);
@@ -36,7 +35,7 @@
   }
   .pitch-dot.no-rating{ background:var(--ink-3); color:var(--paper); border-color:var(--line); }
   .pitch-name{
-    font-family:var(--mono); font-size:9.5px; color:var(--paper); background:rgba(13,15,20,0.75);
+    font-family:var(--mono); font-size:11.5px; color:var(--paper); background:rgba(13,15,20,0.75);
     padding:2px 5px; border-radius:4px; white-space:nowrap; display:inline-block; max-width:64px; overflow:hidden; text-overflow:ellipsis;
   }
   .subs-list{ margin-top:20px; }
@@ -54,10 +53,10 @@
   .pitch-player{ cursor:pointer; }
   .community-badge{
     position:absolute; bottom:-4px; right:-6px; background:var(--ink-2); border:1.5px solid var(--amber-soft);
-    color:var(--amber-soft); font-family:var(--mono); font-size:9px; font-weight:700; border-radius:999px;
+    color:var(--amber-soft); font-family:var(--mono); font-size:11px; font-weight:700; border-radius:999px;
     padding:1px 5px; line-height:1.3;
   }
-  .rating-legend{ display:flex; justify-content:center; gap:20px; font-family:var(--mono); font-size:10.5px; color:var(--paper-dim); margin:14px 0; }
+  .rating-legend{ display:flex; justify-content:center; gap:20px; font-family:var(--mono); font-size:12.5px; color:var(--paper-dim); margin:14px 0; }
   .rating-legend span{ display:flex; align-items:center; gap:6px; }
   .legend-swatch{ width:14px; height:14px; border-radius:50%; background:var(--amber); display:inline-block; }
   .legend-swatch.community{ background:var(--ink-2); border:1.5px solid var(--amber-soft); width:12px; height:12px; }
@@ -82,7 +81,7 @@
   }
   @media(min-width:640px){ .rate-modal, .share-modal{ border-radius:16px; } }
   .rate-modal h3, .share-modal h3{ font-family:var(--display); font-weight:400; color:var(--amber); font-size:21px; margin:0 0 2px; }
-  .rate-modal .player-role{ font-family:var(--mono); font-size:11px; color:var(--paper-dim); margin-bottom:16px; }
+  .rate-modal .player-role{ font-family:var(--mono); font-size:13px; color:var(--paper-dim); margin-bottom:16px; }
 
   .rate-scale{ display:flex; gap:6px; justify-content:center; margin-bottom:16px; flex-wrap:wrap; }
   .rate-chip{
@@ -97,7 +96,7 @@
     width:100%; background:var(--ink); border:1px solid var(--line); border-radius:8px; color:var(--paper);
     font-family:var(--body); font-size:13px; padding:10px 12px; resize:none; margin-bottom:6px;
   }
-  .rate-char-count{ text-align:right; font-family:var(--mono); font-size:10px; color:var(--paper-dim); margin-bottom:14px; }
+  .rate-char-count{ text-align:right; font-family:var(--mono); font-size:12px; color:var(--paper-dim); margin-bottom:14px; }
   .rate-modal-actions{ display:flex; gap:10px; }
 
   .community-thoughts{ margin-top:16px; }
@@ -105,10 +104,10 @@
   .thought-row:last-child{ border-bottom:none; }
   .thought-meta{ display:flex; align-items:center; gap:8px; margin-bottom:3px; }
   .thought-rating{ font-family:var(--display); font-size:13px; color:var(--amber); background:var(--ink); border:1px solid var(--line); border-radius:5px; padding:0 6px; }
-  .thought-name{ font-family:var(--mono); font-size:10.5px; color:var(--paper-dim); }
+  .thought-name{ font-family:var(--mono); font-size:12.5px; color:var(--paper-dim); }
   .thought-text{ color:var(--paper); }
   .thoughts-see-more{
-    display:block; text-align:center; font-family:var(--mono); font-size:11px; color:var(--paper-dim);
+    display:block; text-align:center; font-family:var(--mono); font-size:13px; color:var(--paper-dim);
     margin-top:8px; cursor:pointer; text-decoration:underline; text-underline-offset:3px;
   }
   .thoughts-see-more:hover{ color:var(--amber-soft); }
@@ -121,7 +120,7 @@
   .share-modal-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:6px; }
   .share-opt{
     display:flex; flex-direction:column; align-items:center; gap:4px; background:var(--ink); border:1px solid var(--line);
-    border-radius:10px; padding:10px 4px; cursor:pointer; color:var(--paper); font-family:var(--mono); font-size:9.5px;
+    border-radius:10px; padding:10px 4px; cursor:pointer; color:var(--paper); font-family:var(--mono); font-size:11.5px;
     text-decoration:none; transition:all .15s ease;
   }
   .share-opt:hover{ border-color:var(--amber-deep); }
@@ -165,13 +164,13 @@
       <button class="primary-btn" id="rate-send-link" style="width:100%;">Send sign-in link</button>
       <div class="subscribe-msg" id="rate-signin-msg" style="text-align:center; margin-top:8px;"></div>
       <div style="margin-top:8px;">
-        <span id="rate-show-password-signin" style="cursor:pointer; font-family:var(--mono); font-size:10.5px; color:var(--paper-dim); text-decoration:underline; text-underline-offset:3px;">Set a password? Sign in with it here</span>
+        <span id="rate-show-password-signin" style="cursor:pointer; font-family:var(--mono); font-size:12.5px; color:var(--paper-dim); text-decoration:underline; text-underline-offset:3px;">Set a password? Sign in with it here</span>
       </div>
       <div id="rate-password-signin" style="display:none; margin-top:10px;">
         <input type="password" id="rate-pw-password" placeholder="Password" style="width:100%; background:var(--ink); border:1px solid var(--line); color:var(--paper); font-size:14px; padding:10px 12px; border-radius:7px; margin-bottom:8px;">
         <button class="primary-btn" id="rate-password-signin-btn" style="width:100%;">Sign in with password</button>
         <div style="text-align:center; margin-top:8px;">
-          <span id="rate-forgot-password" style="cursor:pointer; font-family:var(--mono); font-size:10px; color:var(--paper-dim); text-decoration:underline; text-underline-offset:3px;">Forgot your password?</span>
+          <span id="rate-forgot-password" style="cursor:pointer; font-family:var(--mono); font-size:12px; color:var(--paper-dim); text-decoration:underline; text-underline-offset:3px;">Forgot your password?</span>
         </div>
       </div>
     </div>

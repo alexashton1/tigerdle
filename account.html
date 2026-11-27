@@ -11,8 +11,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .account-card{ background:var(--ink-2); border:1px solid var(--line); border-radius:12px; padding:24px; max-width:420px; margin:24px auto; }
@@ -33,7 +32,7 @@
   .wildcard-modal input:focus{ border-color:var(--amber); box-shadow:0 0 0 3px rgba(245,163,0,0.15); }
   .stat-summary{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:20px 0; text-align:center; }
   .stat-summary .num{ font-family:var(--display); font-size:26px; color:var(--amber); }
-  .stat-summary .lab{ font-family:var(--mono); font-size:9.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--paper-dim); margin-top:2px; }
+  .stat-summary .lab{ font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--paper-dim); margin-top:2px; }
   .mode-stat-card{
     background:var(--ink-2); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px;
     display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -43,7 +42,7 @@
   .mode-stat-row{ display:flex; gap:18px; }
   .mode-stat-row div{ text-align:center; }
   .mode-stat-row .num{ font-family:var(--display); font-size:19px; color:var(--amber-soft); }
-  .mode-stat-row .lab{ font-family:var(--mono); font-size:8.5px; text-transform:uppercase; color:var(--paper-dim); }
+  .mode-stat-row .lab{ font-family:var(--mono); font-size:10.5px; text-transform:uppercase; color:var(--paper-dim); }
   .signed-in-bar{ display:flex; align-items:center; justify-content:space-between; max-width:520px; margin:0 auto 18px; font-size:12.5px; color:var(--paper-dim); flex-wrap:wrap; gap:10px; }
   @media (max-width:420px){ .signed-in-bar{ justify-content:center; text-align:center; } }
   .cta-btn{
@@ -88,7 +87,7 @@
       <button class="primary-btn" id="acc-send-link" style="width:100%;">Send sign-in link</button>
       <div class="subscribe-msg" id="acc-msg" style="text-align:center; margin-top:10px;"></div>
       <div id="acc-password-toggle-wrap" style="text-align:center; margin-top:10px;">
-        <span id="acc-show-password-signin" style="cursor:pointer; font-family:var(--mono); font-size:11px; color:var(--paper-dim); text-decoration:underline; text-underline-offset:3px;">Set a password? Sign in with it here</span>
+        <span id="acc-show-password-signin" style="cursor:pointer; font-family:var(--mono); font-size:13px; color:var(--paper-dim); text-decoration:underline; text-underline-offset:3px;">Set a password? Sign in with it here</span>
       </div>
       <div id="acc-password-signin" style="display:none; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);">
         <input type="email" id="acc-pw-email" placeholder="you@email.com" autocomplete="email" style="margin-bottom:8px;">
@@ -96,7 +95,7 @@
         <button class="primary-btn" id="acc-password-signin-btn" style="width:100%; margin-top:8px;">Sign in with password</button>
         <div class="subscribe-msg" id="acc-pw-msg" style="text-align:center; margin-top:8px;"></div>
         <div style="text-align:center; margin-top:8px;">
-          <span id="acc-forgot-password" style="cursor:pointer; font-family:var(--mono); font-size:10.5px; color:var(--paper-dim); text-decoration:underline; text-underline-offset:3px;">Forgot your password?</span>
+          <span id="acc-forgot-password" style="cursor:pointer; font-family:var(--mono); font-size:12.5px; color:var(--paper-dim); text-decoration:underline; text-underline-offset:3px;">Forgot your password?</span>
         </div>
       </div>
     </div>
@@ -118,7 +117,7 @@
       <span style="font-size:24px; flex-shrink:0;">🏅</span>
       <span style="flex:1; min-width:0;">
         <span style="display:block; font-family:var(--display); font-weight:400; font-size:16px; color:var(--paper);">Your achievements</span>
-        <span style="display:block; font-family:var(--mono); font-size:11px; color:var(--paper-dim); margin-top:2px;">Every game counts, see what you've earned</span>
+        <span style="display:block; font-family:var(--mono); font-size:13px; color:var(--paper-dim); margin-top:2px;">Every game counts, see what you've earned</span>
       </span>
       <span style="font-size:20px; color:var(--amber); flex-shrink:0;">→</span>
     </a>
