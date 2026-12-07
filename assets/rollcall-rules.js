@@ -12,6 +12,10 @@
   const STAT_WORD    = { appearances: 'appearances', career_goals: 'goals' };
   const STAT_UNIT    = { appearances: 'apps',        career_goals: 'goals' };
 
+  // Compares text ignoring case and stray spaces, so "Republic Of Ireland"
+  // and "Republic of Ireland" count as the same nationality or era.
+  const same = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase();
+
   const fullName  = p => `${p.first_name} ${p.last_name}`;
   const birthYear = p => (p.birth_date ? Number(String(p.birth_date).slice(0, 4)) : null);
 
@@ -34,9 +38,9 @@
     const name = fullName(p);
     if (rule.position && p.position !== rule.position)
       return `${name} was a ${POS_SINGULAR[p.position] || 'different position'}, not a ${POS_SINGULAR[rule.position]}.`;
-    if (rule.nationality && p.nationality !== rule.nationality)
+    if (rule.nationality && !same(p.nationality, rule.nationality))
       return `${name} is from ${p.nationality}, not ${rule.nationality}.`;
-    if (rule.era && p.era !== rule.era)
+    if (rule.era && !same(p.era, rule.era))
       return `${name} is listed as ${p.era}, not ${rule.era}.`;
     const y = birthYear(p);
     if (rule.bornFrom && (y === null || y < rule.bornFrom))

@@ -1,0 +1,38 @@
+name: Predictor autopilot
+
+on:
+  schedule:
+    - cron: '20 6 * * *'        # fixtures: every morning
+    - cron: '10 12-23 * * *'    # scoring: hourly through the afternoon and evening (UTC)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'fixtures, score or all'
+        default: 'all'
+      dry_run:
+        description: 'Set to 1 to only report what it would do'
+        default: '0'
+
+concurrency: predictor-autopilot
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Work out what to run
+        id: m
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "mode=${{ inputs.mode }}" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.schedule }}" = "20 6 * * *" ]; then echo "mode=all" >> $GITHUB_OUTPUT
+          else echo "mode=score" >> $GITHUB_OUTPUT; fi
+      - name: Run autopilot
+        env:
+          ADMIN_PASSPHRASE: ${{ secrets.ADMIN_PASSPHRASE }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run || '0' }}
+        run: node scripts/predictor-sync.mjs ${{ steps.m.outputs.mode }}

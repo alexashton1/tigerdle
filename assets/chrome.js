@@ -62,9 +62,12 @@ function startTicker(){
 }
 
 function renderChrome(current){
+  const mainEl = document.querySelector('main, [role="main"]');
+  if(mainEl && !mainEl.id) mainEl.id = 'main';
   const header = document.getElementById('site-header');
   if(header){
     header.innerHTML = `
+      <a class="skip-link" href="#main">Skip to content</a>
       <div class="tk"><div class="tk-in"><span id="tk-date">&nbsp;</span><span>Next puzzles in <b id="tk-count">--:--:--</b></span></div></div>
       <div class="wrap">
         <div class="brandrow">
