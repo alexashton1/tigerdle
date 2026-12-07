@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="description" content="Play Tigerdle, the Hull City Wordle: guess the Hull City player in six tries, plus Guess the Opponent and Mystery Tiger. Free, daily, no account needed.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Play: Tigerdle</title>
 <link rel="canonical" href="https://tigerdle.com/game.html">
@@ -71,7 +72,7 @@
     border:1px solid var(--line); border-radius:6px; padding:12px 0; flex:1; min-width:0; text-align:center;
     cursor:pointer; text-transform:uppercase; user-select:none;
   }
-  .key.wide{ flex:1.7; font-size:11px; font-weight:800; }
+  .key.wide{ flex:1.7; font-size:12px; font-weight:800; }
   .key.enter{ background:var(--amber); color:var(--ink); border-color:var(--amber); letter-spacing:.03em; }
   .key.enter.ready{ box-shadow:0 0 0 3px rgba(245,163,0,0.35); animation:pulse 1.1s ease-in-out infinite; }
   @keyframes pulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.04);} }
@@ -108,9 +109,9 @@
 
   .cmp-table{ display:flex; flex-direction:column; gap:6px; }
   .cmp-header, .cmp-row{ display:grid; grid-template-columns: 1.3fr 0.75fr 0.9fr 0.9fr 0.6fr 0.7fr; gap:4px; }
-  .cmp-header div{ font-family:var(--mono); font-size:11.5px; text-transform:uppercase; color:var(--paper-dim); letter-spacing:.05em; padding:0 4px; }
+  .cmp-header div{ font-family:var(--mono); font-size:12px; text-transform:uppercase; color:var(--paper-dim); letter-spacing:.05em; padding:0 4px; }
   .cmp-cell{
-    background:var(--absent); border:1px solid var(--absent-2); border-radius:6px; padding:9px 6px; font-size:11.5px;
+    background:var(--absent); border:1px solid var(--absent-2); border-radius:6px; padding:9px 6px; font-size:12px;
     text-align:center; line-height:1.25; color:var(--paper); font-family:var(--body); font-weight:600; min-height:44px;
     display:flex; align-items:center; justify-content:center;
   }
@@ -144,9 +145,9 @@
   .statsbar{ display:flex; justify-content:space-around; margin-top:16px; padding-top:14px; border-top:1px dashed var(--line); }
   .statsbar div{ text-align:center; }
   .statsbar .num{ font-family:var(--display); font-size:22px; color:var(--amber); }
-  .statsbar .lab{ font-family:var(--mono); font-size:11.5px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em; }
+  .statsbar .lab{ font-family:var(--mono); font-size:12px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em; }
 
-  @media (max-width:380px){ .tile{ font-size:20px; } .cmp-header, .cmp-row{ grid-template-columns: 1.1fr 0.65fr 0.8fr 0.8fr 0.5fr 0.6fr; font-size:10px; } }
+  @media (max-width:380px){ .tile{ font-size:20px; } .cmp-header, .cmp-row{ grid-template-columns: 1.1fr 0.65fr 0.8fr 0.8fr 0.5fr 0.6fr; font-size:12px; } }
 
   .today-label-wrap{ text-align:center; padding-top:16px; }
 
@@ -160,13 +161,13 @@
     .mode-head{ margin-bottom:10px; }
     .mode-head h2{ font-size:19px; margin:0 0 3px; }
     .mode-head p{ font-size:12px; }
-    .starter-hint{ padding:8px 10px; margin-bottom:10px; font-size:11.5px; }
+    .starter-hint{ padding:8px 10px; margin-bottom:10px; font-size:12px; }
     #grid5{ gap:5px; margin:0 auto 10px; max-width:300px; }
     .row5{ gap:5px; }
-    .enter-hint{ margin-bottom:6px; font-size:10px; }
+    .enter-hint{ margin-bottom:6px; font-size:12px; }
     #keyboard{ gap:5px; }
     .krow{ gap:4px; }
-    .key{ padding:9px 0; font-size:11.5px; }
+    .key{ padding:9px 0; font-size:12px; }
   }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -186,7 +187,8 @@
     <br>Tigerdle is a free, fan-made Hull City AFC puzzle and predictor site, not affiliated with the club. Contact: hello@tigerdle.com
   </nav>
 </noscript>
-<div class="wrap tigerdle-v2">
+<div class="wrap tigerdle-v2" role="main" id="main">
+  <h1 class="sr-only">Play Tigerdle: daily Hull City puzzles</h1>
   <div class="today-label-wrap">
     <div class="kicker" id="today-label">...</div>
   </div>
@@ -216,7 +218,7 @@
     <div class="starter-hint" id="m2-starter"><b>Not sure where to start?</b> Guess anyone, current squad or a name from the archives, and the table below shows how close you were on every stat.</div>
     <div class="guessrow">
       <div class="ac-wrap">
-        <input type="text" id="m2-input" placeholder="Type a player name…" autocomplete="off">
+        <input type="text" id="m2-input" aria-label="Player name" placeholder="Type a player name…" autocomplete="off">
         <div class="ac-dropdown" id="m2-ac"></div>
       </div>
       <button id="m2-submit">Guess</button>
@@ -234,7 +236,7 @@
     <ol class="clue-list" id="clue-list"></ol>
     <div class="guessrow">
       <div class="ac-wrap">
-        <input type="text" id="m3-input" placeholder="Who is it?" autocomplete="off">
+        <input type="text" id="m3-input" aria-label="Your answer" placeholder="Who is it?" autocomplete="off">
         <div class="ac-dropdown" id="m3-ac"></div>
       </div>
       <button id="m3-submit">Guess</button>
@@ -250,7 +252,7 @@
     <div class="goal-wrap" id="goal-wrap"></div>
     <div class="guessrow">
       <div class="ac-wrap">
-        <input type="text" id="m4-input" placeholder="Which club?" autocomplete="off">
+        <input type="text" id="m4-input" aria-label="Which club" placeholder="Which club?" autocomplete="off">
         <div class="ac-dropdown" id="m4-ac"></div>
       </div>
       <button id="m4-submit">Guess</button>
@@ -283,7 +285,10 @@
 <script src="assets/supabase-client.js"></script>
 <script src="assets/wordlist.js"></script>
 <script src="assets/chrome.js"></script>
-<script>renderChrome('play');
+<script>
+// Text match ignoring case and stray spaces, so data typos like "Of" vs "of" never break a clue.
+const sameText=(a,b)=>String(a??'').trim().toLowerCase()===String(b??'').trim().toLowerCase();
+renderChrome('play');
 if(typeof renderGameNav === 'function'){
   const _m = new URLSearchParams(location.search).get('mode');
   renderGameNav(['m1','m2','m3','m4'].includes(_m) ? _m : 'm1');
@@ -742,8 +747,8 @@ function attachAutocomplete(inputEl, dropdownEl, items, opts){
     function renderRow(p){ const row=document.createElement("div"); row.className="cmp-row";
       row.innerHTML=`<div class="cmp-cell name">${p.first} ${p.last}</div>
         ${matchCell(POS_LABEL[p.pos], p.pos===target.pos)}
-        ${matchCell(p.era, p.era===target.era)}
-        ${matchCell(p.nat, p.nat===target.nat && p.nat!=="Unknown")}
+        ${matchCell(p.era, sameText(p.era,target.era))}
+        ${matchCell(p.nat, sameText(p.nat,target.nat) && p.nat!=="Unknown")}
         ${ageCell(p.age, target.age)}
         ${ageCell(p.appearances, target.appearances)}`;
       table.prepend(row); }

@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="description" content="Pick your Hull City starting XI and score before kick-off, then see how your prediction compares with every other Tiger. Free to play.">
+<link rel="canonical" href="https://tigerdle.com/predictor.html">
+<meta property="og:title" content="Hull City Predictor: Tigerdle">
+<meta property="og:description" content="Pick the XI and the score before kick-off. Compete with friends in private leagues.">
+<meta property="og:image" content="https://tigerdle.com/social-card.png">
+<meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Predictor: Tigerdle</title>
 <meta name="robots" content="noindex,nofollow">
@@ -30,13 +36,13 @@
   .fixture-card.fixture-locked{ cursor:default; opacity:.5; }
   .fixture-card.fixture-locked:hover{ border-color:var(--line); }
   .next-badge{
-    display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em;
+    display:inline-block; font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.06em;
     background:var(--amber); color:var(--ink); padding:2px 8px; border-radius:999px; margin-bottom:5px;
   }
   .fixture-main{ font-family:var(--body); font-size:14px; color:var(--paper); }
   .fixture-meta{ font-family:var(--mono); font-size:12.5px; color:var(--paper-dim); margin-top:3px; }
   .fixture-status{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.04em; padding:4px 10px; border-radius:999px; white-space:nowrap; }
-  .fixture-status.locked{ background:var(--ink); border:1px solid var(--line); color:var(--paper-dim); font-size:9px; text-align:right; }
+  .fixture-status.locked{ background:var(--ink); border:1px solid var(--line); color:var(--paper-dim); font-size:12px; text-align:right; }
   .fixture-status.predicted{ background:var(--good); color:var(--ink); }
   .fixture-status.not-predicted{ background:var(--ink); border:1px solid var(--line); color:var(--paper-dim); }
 
@@ -78,7 +84,7 @@
     font-family:var(--display); font-size:12.5px; display:flex; align-items:center; justify-content:center;
     margin:0 auto 3px; border:2px solid var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.5);
   }
-  .pitch-name{ font-family:var(--mono); font-size:11px; color:var(--paper); background:rgba(13,15,20,0.75); padding:2px 5px; border-radius:4px; white-space:nowrap; display:inline-block; max-width:70px; overflow:hidden; text-overflow:ellipsis; }
+  .pitch-name{ font-family:var(--mono); font-size:12px; color:var(--paper); background:rgba(13,15,20,0.75); padding:2px 5px; border-radius:4px; white-space:nowrap; display:inline-block; max-width:70px; overflow:hidden; text-overflow:ellipsis; }
   .pitch-dot.empty{ background:var(--ink-3); color:var(--paper-dim); border-style:dashed; border-color:var(--line); }
   .swap-icon{
     position:absolute; top:-4px; right:-4px; width:15px; height:15px; border-radius:50%;
@@ -115,11 +121,11 @@
   .player-card.disabled:hover{ border-color:var(--line); }
   .player-card-check{
     position:absolute; top:6px; right:6px; width:16px; height:16px; border-radius:50%; background:var(--ink);
-    color:var(--amber); font-size:10px; display:none; align-items:center; justify-content:center; font-weight:700;
+    color:var(--amber); font-size:12px; display:none; align-items:center; justify-content:center; font-weight:700;
   }
   .player-card.selected .player-card-check{ display:flex; }
   .player-card-natural-pos{
-    position:absolute; top:6px; left:6px; font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:.03em;
+    position:absolute; top:6px; left:6px; font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.03em;
     padding:2px 5px; border-radius:5px; background:var(--ink); border:1px solid var(--line); color:var(--paper-dim);
   }
   .player-card.selected .player-card-natural-pos{ background:rgba(0,0,0,0.2); border-color:transparent; color:var(--ink); opacity:.75; }
@@ -159,7 +165,7 @@
   }
   .wc-pill:hover{ border-color:var(--amber-deep); color:var(--paper); }
   .wc-pill.wc-pill-active{ background:rgba(245,163,0,0.12); border-color:var(--amber); color:var(--amber-soft); font-weight:600; }
-  .wc-pill-caret{ opacity:.6; font-size:9px; }
+  .wc-pill-caret{ opacity:.6; font-size:12px; }
 
   .prediction-summary{
     display:flex; align-items:center; gap:14px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);
@@ -202,7 +208,7 @@
   .wildcard-name{ font-family:var(--display); font-weight:400; font-size:18px; color:var(--paper); margin-bottom:4px; }
   .wildcard-desc{ font-family:var(--body); font-size:12.5px; color:var(--paper-dim); line-height:1.5; }
   .wildcard-badge{
-    position:absolute; top:12px; right:12px; font-family:var(--mono); font-size:11px; font-weight:700;
+    position:absolute; top:12px; right:12px; font-family:var(--mono); font-size:12px; font-weight:700;
     text-transform:uppercase; letter-spacing:.05em; padding:3px 9px; border-radius:999px;
   }
   .wildcard-card.wc-available .wildcard-badge{ background:var(--ink-2); border:1px solid var(--line); color:var(--paper-dim); }
@@ -246,13 +252,13 @@
   .tigerdle-v2 .fixture-card.fixture-locked{ opacity:.5; }
   .tigerdle-v2 .fixture-card.fixture-locked:hover{ transform:none; }
   .tigerdle-v2 .next-badge{
-    display:inline-block; font-family:'Barlow Condensed', sans-serif; font-size:11px; font-weight:700; letter-spacing:.06em;
+    display:inline-block; font-family:'Barlow Condensed', sans-serif; font-size:12px; font-weight:700; letter-spacing:.06em;
     background:var(--v2-amber); color:var(--v2-ink); padding:2px 8px; border-radius:999px; margin-bottom:5px;
   }
   .tigerdle-v2 .fixture-main{ font-family:'Big Shoulders Display', sans-serif; font-weight:400; font-size:16px; color:var(--v2-cream); }
   .tigerdle-v2 .fixture-meta{ font-family:'Barlow Condensed', sans-serif; font-size:12.5px; color:var(--v2-dim); margin-top:3px; }
-  .tigerdle-v2 .fixture-status{ font-family:'Barlow Condensed', sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:.05em; padding:4px 10px; border-radius:999px; white-space:nowrap; }
-  .tigerdle-v2 .fixture-status.locked{ background:var(--v2-ink); border:1px solid #332a1f; color:var(--v2-dim); font-size:9px; text-align:right; }
+  .tigerdle-v2 .fixture-status{ font-family:'Barlow Condensed', sans-serif; font-size:12px; text-transform:uppercase; letter-spacing:.05em; padding:4px 10px; border-radius:999px; white-space:nowrap; }
+  .tigerdle-v2 .fixture-status.locked{ background:var(--v2-ink); border:1px solid #332a1f; color:var(--v2-dim); font-size:12px; text-align:right; }
   .tigerdle-v2 .fixture-status.predicted{ background:#4a7c3f; color:var(--v2-cream); }
   .tigerdle-v2 .fixture-status.not-predicted{ background:var(--v2-ink); border:1px solid #332a1f; color:var(--v2-dim); }
 
@@ -284,7 +290,7 @@
 </head>
 <body>
 <div id="site-header"></div>
-<div class="wrap tigerdle-v2">
+<div class="wrap tigerdle-v2" role="main" id="main">
   <div class="stripe-hero">
     <div class="kicker">Hull City AFC · Fan-made · Unofficial</div>
     <h1 class="title" style="font-size:clamp(28px,7vw,40px);">Predictor</h1>
@@ -296,15 +302,15 @@
     <div class="account-card">
       <h2>Sign in to predict</h2>
       <p>No password needed: enter your email and we'll send a one-click sign-in link.</p>
-      <input type="email" id="acc-email" placeholder="you@email.com" autocomplete="email">
+      <input type="email" id="acc-email" aria-label="Email address" placeholder="you@email.com" autocomplete="email">
       <button class="primary-btn" id="acc-send-link" style="width:100%;">Send sign-in link</button>
       <div class="subscribe-msg" id="acc-msg" style="text-align:center; margin-top:10px;"></div>
       <div style="text-align:center; margin-top:10px;">
         <span id="acc-show-password-signin" style="cursor:pointer; font-family:var(--mono); font-size:13px; color:var(--paper-dim); text-decoration:underline; text-underline-offset:3px;">Set a password? Sign in with it here</span>
       </div>
       <div id="acc-password-signin" style="display:none; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);">
-        <input type="email" id="acc-pw-email" placeholder="you@email.com" autocomplete="email" style="margin-bottom:8px;">
-        <input type="password" id="acc-pw-password" placeholder="Password" autocomplete="current-password">
+        <input type="email" id="acc-pw-email" aria-label="Email address" placeholder="you@email.com" autocomplete="email" style="margin-bottom:8px;">
+        <input type="password" id="acc-pw-password" aria-label="Password" placeholder="Password" autocomplete="current-password">
         <button class="primary-btn" id="acc-password-signin-btn" style="width:100%; margin-top:8px;">Sign in with password</button>
         <div class="subscribe-msg" id="acc-pw-msg" style="text-align:center; margin-top:8px;"></div>
         <div style="text-align:center; margin-top:8px;">
@@ -349,7 +355,7 @@
 <div class="share-modal-overlay" id="image-share-modal-overlay">
   <div class="share-modal">
     <h3>Share your team sheet</h3>
-    <img id="image-share-preview" style="width:100%; max-height:220px; object-fit:contain; border-radius:8px; margin-bottom:14px; background:var(--ink);">
+    <img id="image-share-preview" alt="Preview of your shareable team image" style="width:100%; max-height:220px; object-fit:contain; border-radius:8px; margin-bottom:14px; background:var(--ink);">
     <div class="share-modal-grid" style="grid-template-columns:repeat(3,1fr);">
       <button class="share-opt" id="image-share-save"><span class="share-opt-icon">💾</span><span>Save</span></button>
       <button class="share-opt" id="image-share-copy"><span class="share-opt-icon">📋</span><span>Copy</span></button>

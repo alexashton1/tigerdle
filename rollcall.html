@@ -34,15 +34,15 @@
   .rc-name{ font-family:var(--display); font-size:20px; letter-spacing:.01em; line-height:1.1; color:var(--paper); }
   .rc-meta{ font-size:12px; color:var(--paper-dim); margin-top:2px; }
   .rc-stat{ font-family:var(--display); font-size:22px; color:var(--amber); text-align:right; line-height:1; }
-  .rc-stat small{ font-family:var(--body, inherit); font-size:11px; color:var(--paper-dim); display:block; margin-top:3px; }
+  .rc-stat small{ font-family:var(--body, inherit); font-size:12px; color:var(--paper-dim); display:block; margin-top:3px; }
   .rc-tile.found{ background:rgba(245,163,0,.10); border-color:var(--amber-deep); }
   .rc-tile.empty.over{ border-style:dashed; opacity:.55; }
   @keyframes rc-pop{ 0%{ background:rgba(245,163,0,.45); } 100%{ background:rgba(245,163,0,.10); } }
   .rc-tile.flash{ animation:rc-pop .7s ease-out; }
   @media (prefers-reduced-motion:reduce){ .rc-tile.flash{ animation:none; } .rc-pip{ transition:none; } }
 
-  .rc-dock{ position:sticky; bottom:0; padding-top:16px; background:linear-gradient(to bottom, rgba(20,17,13,0), var(--ink) 26%); }
-  .rc-feedback{ min-height:42px; margin:0 2px 8px; font-size:14px; color:var(--paper-dim); display:flex; align-items:flex-end; }
+  .rc-dock{ position:sticky; bottom:0; z-index:4; padding-top:10px; background:var(--ink); border-top:1px solid var(--line); box-shadow:0 -14px 18px -8px var(--ink); }
+  .rc-feedback{ min-height:44px; margin:0 2px 8px; font-size:14px; color:var(--paper-dim); display:block; }
   .rc-feedback.good{ color:#8fbf72; } .rc-feedback.bad{ color:#d9756a; } .rc-feedback.info{ color:var(--amber); }
   .rc-entry{ padding:0 0 14px; }
   .rc-entry-row{ position:relative; display:flex; gap:8px; }
@@ -297,7 +297,15 @@ function renderBoard(flashId){
     if(el) el.scrollIntoView({block:'nearest', behavior:'smooth'});
   }
 }
-function say(msg, kind){ const f = $('rc-feedback'); f.textContent = msg; f.className = 'rc-feedback ' + (kind || ''); }
+function say(msg, kind){
+  const f = $('rc-feedback'); f.textContent = msg; f.className = 'rc-feedback ' + (kind || '');
+  // A wrong-guess message could be our data being off, so give a one-tap way to tell us.
+  if(kind === 'bad'){
+    const a = document.createElement('a');
+    a.href = 'mailto:hello@tigerdle.com?subject=' + encodeURIComponent('Roll Call answer looks wrong') + '&body=' + encodeURIComponent(msg);
+    a.textContent = ' Wrong? Tell us.'; a.style.marginLeft = '6px'; f.appendChild(a);
+  }
+}
 function showBox(id, html){ $('rc-loading').hidden = true; const b = $(id); b.innerHTML = html; b.hidden = false; }
 
 // ---------- guessing ----------

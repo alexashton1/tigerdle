@@ -318,6 +318,13 @@
   </div>
 
 <div class="admin-category" data-category="fixtures" style="display:none;">
+    <div class="formcard" id="todo-card">
+      <h3>Predictor to-do</h3>
+      <p style="font-size:12px; color:var(--paper-dim); margin-top:-6px;">
+        Fixtures and scoring run on autopilot (see the Actions tab on GitHub). This shows what still needs you: the result and lineup after each match.
+      </p>
+      <div id="todo-list"><div class="meta">Loading…</div></div>
+    </div>
     <div class="formcard">
       <h3>Bulk add fixtures</h3>
       <p style="font-size:12px; color:var(--paper-dim); margin-top:-6px;">
@@ -333,8 +340,7 @@
     <div class="formcard">
       <h3 id="fx-form-heading">Add a fixture</h3>
       <p style="font-size:12px; color:var(--paper-dim); margin-top:-6px;">
-        Premier League fixtures. Add and adjust them here as the season's confirmed or changes.
-        This is groundwork for the predictor feature, not connected to anything else yet.
+        Fixtures are added automatically each morning. Use this form for cups, friendlies or fixes.
       </p>
       <div class="field-row">
         <div class="field"><label>Opponent</label><input type="text" id="fx-opponent" list="opponent-list-admin"></div>
@@ -499,6 +505,16 @@ const NATIONALITIES = ["England","Wales","Scotland","Northern Ireland","Republic
   const other = document.createElement('option'); other.value='__other__'; other.textContent='Other (type below)'; natSel.appendChild(other);
 })();
 
+// One canonical spelling per nationality: matches the dropdown list ignoring
+// case and extra spaces, so "republic of ireland" is always saved as
+// "Republic of Ireland". Anything new is just tidied (trimmed, single spaces).
+function canonNat(v){
+  const t = String(v ?? '').replace(/\s+/g,' ').trim();
+  if(!t) return t;
+  const hit = NATIONALITIES.concat(['Unknown']).find(n => n.toLowerCase() === t.toLowerCase());
+  return hit || t;
+}
+
 function setNatField(value){
   const sel = document.getElementById('p-nat');
   const otherInput = document.getElementById('p-nat-other');
@@ -512,7 +528,7 @@ function setNatField(value){
 }
 function getNatValue(){
   const sel = document.getElementById('p-nat');
-  if(sel.value === '__other__') return document.getElementById('p-nat-other').value.trim();
+  if(sel.value === '__other__') return canonNat(document.getElementById('p-nat-other').value);
   return sel.value;
 }
 document.getElementById('p-nat').addEventListener('change', ()=>{
@@ -678,8 +694,8 @@ document.getElementById('bulk-submit').addEventListener('click', async ()=>{
     players.push({
       first_name, last_name,
       position: position.toUpperCase(),
-      nationality: nationality || undefined,
-      era: era || undefined,
+      nationality: nationality ? canonNat(nationality) : undefined,
+      era: era ? era.replace(/\s+/g,' ').trim() : undefined,
       age: age ? Number(age) : null,
       birth_date: birth_date || undefined,
       appearances: appearances ? Number(appearances) : null,
@@ -850,7 +866,7 @@ document.getElementById('p-submit').addEventListener('click', async ()=>{
     appearances: document.getElementById('p-apps').value ? Number(document.getElementById('p-apps').value) : null,
     career_goals: document.getElementById('p-goals').value ? Number(document.getElementById('p-goals').value) : null,
     nationality: getNatValue() || 'Unknown',
-    era: document.getElementById('p-era').value.trim() || 'Current Squad',
+    era: document.getElementById('p-era').value.replace(/\s+/g,' ').trim() || 'Current Squad',
     pitch_order: document.getElementById('p-pitch-order').value ? Number(document.getElementById('p-pitch-order').value) : null,
   };
   if(!payload.first_name || !payload.last_name){ document.getElementById('p-msg').textContent = 'First and last name are required.'; return; }
@@ -884,7 +900,7 @@ document.getElementById('bulk-update-submit').addEventListener('click', async ()
     const [first_name, last_name, position, nationality, era, age, birth_date, appearances, career_goals] = line.split(',').map(p=>p.trim());
     return {
       first_name, last_name,
-      position: position || undefined, nationality: nationality || undefined, era: era || undefined,
+      position: position || undefined, nationality: nationality ? canonNat(nationality) : undefined, era: era ? era.replace(/\s+/g,' ').trim() : undefined,
       age: age || undefined, birth_date: birth_date || undefined, appearances: appearances || undefined,
       career_goals: career_goals || undefined
     };
@@ -1225,6 +1241,57 @@ document.getElementById('fx-save').addEventListener('click', async ()=>{
   }catch(e){ msg.textContent = e.message; }
 });
 
+/* ---- Predictor to-do: what still needs a human ---- */
+function starterCount(md){ return (md.lineup||[]).filter(p=>!p.is_sub).length; }
+async function renderTodo(fixtures){
+  const box = document.getElementById('todo-list'); if(!box) return;
+  try{
+    const today = new Date().toISOString().slice(0,10);
+    const { data: mds } = await sb.from('matchdays').select('*').not('fixture_id','is',null);
+    const byFx = new Map((mds||[]).map(m=>[m.fixture_id, m]));
+    const live = fixtures.filter(f=>f.status!=='Postponed');
+    const past = live.filter(f=>f.match_date<=today).slice(-5).reverse();
+    const next = live.filter(f=>f.match_date>today).slice(0,3);
+    const rows = await Promise.all(past.map(async f=>{
+      const md = byFx.get(f.id);
+      const label = `vs ${f.opponent} <span class="meta">${f.match_date}</span>`;
+      if(!md) return `<div class="admin-row"><div>${label}<div class="meta">Needs the result and lineup</div></div><button class="primary-btn" data-todo-enter="${f.id}">Enter result</button></div>`;
+      const gaps = [];
+      if(md.hull_score==null || md.opponent_score==null) gaps.push('final score');
+      if(starterCount(md)<11) gaps.push(`lineup (${starterCount(md)} of 11)`);
+      if(md.hull_score!=null && (md.goalscorers||[]).length < md.hull_score) gaps.push('goalscorers');
+      if(gaps.length) return `<div class="admin-row"><div>${label}<div class="meta">Still missing: ${gaps.join(', ')}</div></div><button class="primary-btn" data-todo-edit="${md.id}">Finish it</button></div>`;
+      let n = null;
+      try{ const r = await callAdmin('list_fixture_scores', { fixture_id: f.id }); n = (r.scores||[]).length; }catch(e){}
+      if(n) return `<div class="admin-row"><div>${label}<div class="meta">✓ Scored, ${n} prediction${n===1?'':'s'}</div></div></div>`;
+      return `<div class="admin-row"><div>${label}<div class="meta">Result complete. Autopilot scores it within the hour, or score it now.</div></div><button class="ghost-btn" data-todo-score="${f.id}">Score now</button></div>`;
+    }));
+    const upcoming = next.map(f=>`<div class="admin-row"><div>vs ${f.opponent} <span class="meta">${f.match_date}${f.kickoff_time?' '+f.kickoff_time:''}</span><div class="meta">${f.kickoff_time ? '✓ Predictions open' : '⚠ No kick-off time yet, predictions may not lock correctly'}</div></div></div>`);
+    box.innerHTML = (rows.length ? '<div class="meta" style="margin:4px 0;">Recent matches</div>'+rows.join('') : '') + (upcoming.length ? '<div class="meta" style="margin:10px 0 4px;">Coming up</div>'+upcoming.join('') : '') || '<div class="meta">No fixtures yet. Autopilot adds them each morning.</div>';
+    box.querySelectorAll('[data-todo-enter]').forEach(b=>b.addEventListener('click',()=>{
+      const sel = document.getElementById('md-fixture'); sel.value = b.dataset.todoEnter; sel.dispatchEvent(new Event('change'));
+      document.getElementById('md-form-heading').scrollIntoView({behavior:'smooth', block:'center'});
+    }));
+    box.querySelectorAll('[data-todo-edit]').forEach(b=>b.addEventListener('click',()=>{
+      const md = (mds||[]).find(m=>String(m.id)===b.dataset.todoEdit); if(md) startEditMatchday(md);
+    }));
+    box.querySelectorAll('[data-todo-score]').forEach(b=>b.addEventListener('click',()=>{
+      document.getElementById('score-fixture-select').value = b.dataset.todoScore;
+      document.getElementById('score-calculate-btn').click();
+    }));
+  }catch(e){ box.innerHTML = '<div class="meta">Could not load the to-do list.</div>'; }
+}
+
+// Picking a fixture in the matchday form fills in the boring bits.
+document.getElementById('md-fixture').addEventListener('change', (e)=>{
+  if(typeof editingMatchdayId !== 'undefined' && editingMatchdayId) return;
+  const fx = (window.__fixturesCache||[]).find(f=>String(f.id)===e.target.value); if(!fx) return;
+  document.getElementById('md-opponent').value = fx.opponent;
+  document.getElementById('md-date').value = fx.match_date;
+  document.getElementById('md-competition').value = fx.competition || '';
+  document.getElementById('md-homeaway').value = fx.home_away || 'Home';
+});
+
 async function refreshFixtures(){
   const list = document.getElementById('fx-list');
   try{
@@ -1249,6 +1316,7 @@ async function refreshFixtures(){
       catch(e){ toast(e.message); }
     }));
 
+    window.__fixturesCache = data; renderTodo(data);
     const fixtureOptionsHtml = data.map(fx=>`<option value="${fx.id}">vs ${fx.opponent}, ${fx.match_date}</option>`).join('');
     const mdSel = document.getElementById('md-fixture');
     if(mdSel) mdSel.innerHTML = '<option value="">Not linked to a fixture</option>' + fixtureOptionsHtml;
