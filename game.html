@@ -524,12 +524,16 @@ async function loadRotationPools(){
 // Falls back to the old live-shuffle behaviour if a pool hasn't been
 // bootstrapped yet, or Supabase is unreachable. Same resilience the
 // site's always had, just no longer the everyday path.
-function pickFromFrozenPool(frozenIds, playersById, fallbackPool, fallbackSalt){
+function pickFromFrozenPool(frozenIds, playersById, fallbackPool, fallbackSalt, isValid){
   if(frozenIds && frozenIds.length){
     const raw = daysSince(SCHEDULE_EPOCH, new Date()) % frozenIds.length;
-    const idx = (raw + frozenIds.length) % frozenIds.length;
-    const found = playersById[frozenIds[idx]];
-    if(found) return found;
+    const start = (raw + frozenIds.length) % frozenIds.length;
+    // If a stored entry is no use for this game (for example a surname that is not 5 letters),
+    // step to the next valid one, the same way for everyone, rather than serving a broken puzzle.
+    for(let step = 0; step < frozenIds.length; step++){
+      const found = playersById[frozenIds[(start + step) % frozenIds.length]];
+      if(found && (!isValid || isValid(found))) return found;
+    }
   }
   return pickDaily(fallbackPool, fallbackSalt);
 }
@@ -630,7 +634,7 @@ function attachAutocomplete(inputEl, dropdownEl, items, opts){
 
   /* ================= MODE 1: Surname5 ================= */
   (function(){
-    const targetPlayer = pickFromFrozenPool(ROTATION_POOLS.m1, playersById, SURNAME5, "surname5");
+    const targetPlayer = pickFromFrozenPool(ROTATION_POOLS.m1, playersById, SURNAME5, "surname5", p => stripAcc(p.last).replace(/[^A-Za-z]/g,"").length === 5);
     const validSurnames = new Set(SURNAME5.map(p => stripAcc(p.last).toUpperCase().replace(/[^A-Z]/g,"")));
     const stateKey = "tigerdle_m1_"+dateKey();
     let state = SERVER_TODAY.m1 || loadState(stateKey, {guesses:[], done:false, won:false});

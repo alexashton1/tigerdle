@@ -1064,9 +1064,12 @@ async function refreshSchedule(){
       const ids = rotationPools[mode];
       if(ids && ids.length){
         const raw = daysSince(SCHEDULE_EPOCH, date) % ids.length;
-        const idx = (raw + ids.length) % ids.length;
-        const found = playersById[ids[idx]];
-        if(found) return found;
+        const start = (raw + ids.length) % ids.length;
+        // Same rule as the game: skip entries that are no use for it (m1 needs a 5-letter surname).
+        for(let step = 0; step < ids.length; step++){
+          const found = playersById[ids[(start + step) % ids.length]];
+          if(found && (mode !== 'm1' || stripAccents(found.last).replace(/[^A-Za-z]/g,"").length === 5)) return found;
+        }
       }
       return pickForDate(fallbackPool, salt, date);
     }
